@@ -1,0 +1,9 @@
+CustomerID,CustomerName,Industry,City,Country,AccountManager
+C01,BlueWave Trading,Electronics,Chennai,India,Anita Rao
+C02,MetroMart Distribution,Retail,Bengaluru,India,Karthik S
+C03,PrimeHealth Supplies,Healthcare,Hyderabad,India,Anita Rao
+C04,Orion Auto Parts,Automotive,Pune,India,Divya M
+C05,FreshHarvest Foods,FMCG,Mumbai,India,Karthik S
+C06,TechNova Components,Manufacturing,Coimbatore,India,Divya M
+C07,Sunrise Pharma,Healthcare,Ahmedabad,India,Anita Rao
+C08,UrbanStyle Retail,Fashion,Delhi,India,Divya M

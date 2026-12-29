@@ -1,0 +1,58 @@
+table DimDate
+  lineageTag: 11111111-0001-0001-0001-000000000001
+  dataCategory: Time
+
+  column Date
+    dataType: dateTime
+    formatString: Long Date
+    lineageTag: 11111111-0001-0001-0001-000000000011
+    summarizeBy: none
+    sourceColumn: Date
+    isKey
+
+  column Year
+    dataType: int64
+    formatString: 0
+    lineageTag: 11111111-0001-0001-0001-000000000012
+    summarizeBy: none
+    sourceColumn: Year
+
+  column Quarter
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000013
+    summarizeBy: none
+    sourceColumn: Quarter
+
+  column MonthName
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000014
+    summarizeBy: none
+    sourceColumn: MonthName
+    sortByColumn: MonthNumber
+
+  column MonthNumber
+    dataType: int64
+    isHidden
+    formatString: 0
+    lineageTag: 11111111-0001-0001-0001-000000000015
+    summarizeBy: none
+    sourceColumn: MonthNumber
+
+  column WeekOfYear
+    dataType: int64
+    formatString: 0
+    lineageTag: 11111111-0001-0001-0001-000000000016
+    summarizeBy: none
+    sourceColumn: WeekOfYear
+
+  partition DimDate = m
+    mode: import
+    source =
+      let
+        Source = Csv.Document(File.Contents("data/date_dimension.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+        Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+        Typed = Table.TransformColumnTypes(Promoted,{{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthName", type text}, {"MonthNumber", Int64.Type}, {"WeekOfYear", Int64.Type}})
+      in
+        Typed
+
+  annotation PBI_ResultType = Table

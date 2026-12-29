@@ -1,0 +1,7 @@
+RouteID,Origin,Destination,DistanceKM,StandardTransitDays,Lane
+R01,Chennai,Bengaluru,350,2,South
+R02,Chennai,Mumbai,1330,5,West
+R03,Chennai,Delhi,2200,6,North
+R04,Mumbai,Dubai,1940,5,Export
+R05,Chennai,Singapore,2900,3,Export
+R06,Delhi,Chennai,2200,6,North

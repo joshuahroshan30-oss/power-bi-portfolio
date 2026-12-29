@@ -1,0 +1,87 @@
+table _Measures
+  lineageTag: 11111111-0001-0001-0001-000000000099
+
+  measure 'Total Shipments' = COUNTROWS ( FactShipments )
+    formatString: #,0
+    lineageTag: 11111111-0001-0001-0001-000000000101
+
+  measure 'On-Time Shipments' = CALCULATE ( [Total Shipments], FactShipments[OnTimeFlag] = 1 )
+    formatString: #,0
+    lineageTag: 11111111-0001-0001-0001-000000000102
+
+  measure 'Delayed Shipments' = CALCULATE ( [Total Shipments], FactShipments[OnTimeFlag] = 0 )
+    formatString: #,0
+    lineageTag: 11111111-0001-0001-0001-000000000103
+
+  measure 'On-Time Delivery %' = DIVIDE ( [On-Time Shipments], [Total Shipments], 0 )
+    formatString: 0.0%
+    lineageTag: 11111111-0001-0001-0001-000000000104
+
+  measure 'Total Freight Cost (USD)' = SUM ( FactShipments[FreightCostUSD] )
+    formatString: \$#,0
+    lineageTag: 11111111-0001-0001-0001-000000000105
+
+  measure 'Total Logistics Cost (USD)' = SUM ( FactShipments[TotalCostUSD] )
+    formatString: \$#,0
+    lineageTag: 11111111-0001-0001-0001-000000000106
+
+  measure 'Avg Transit Days' = AVERAGEX ( FactShipments, FactShipments[TransitDays] )
+    formatString: 0.0
+    lineageTag: 11111111-0001-0001-0001-000000000107
+
+  measure 'Cost per KG (USD)' = DIVIDE ( [Total Logistics Cost (USD)], SUM ( FactShipments[WeightKG] ), 0 )
+    formatString: \$#,0.00
+    lineageTag: 11111111-0001-0001-0001-000000000108
+
+  measure 'SLA Compliance %' = [On-Time Delivery %]
+    formatString: 0.0%
+    lineageTag: 11111111-0001-0001-0001-000000000109
+
+  measure 'Cost Variance (USD)' =
+      VAR Actual = [Total Logistics Cost (USD)]
+      VAR Expected =
+          SUMX (
+              FactShipments,
+              RELATED ( DimCarrier[ContractRatePerKG_USD] ) * FactShipments[WeightKG]
+                  + ( FactShipments[FreightCostUSD] * 0.10 )
+          )
+      RETURN
+          Actual - Expected
+    formatString: \$#,0
+    lineageTag: 11111111-0001-0001-0001-000000000110
+
+  measure 'Cost Variance %' =
+      VAR Actual = [Total Logistics Cost (USD)]
+      VAR Expected =
+          SUMX (
+              FactShipments,
+              RELATED ( DimCarrier[ContractRatePerKG_USD] ) * FactShipments[WeightKG]
+                  + ( FactShipments[FreightCostUSD] * 0.10 )
+          )
+      RETURN
+          DIVIDE ( Actual - Expected, Expected, 0 )
+    formatString: 0.0%
+    lineageTag: 11111111-0001-0001-0001-000000000111
+
+  measure 'Shipments YTD' = TOTALYTD ( [Total Shipments], DimDate[Date] )
+    formatString: #,0
+    lineageTag: 11111111-0001-0001-0001-000000000112
+
+  measure 'Report Title' =
+      "Freight Forwarding Performance — " & SELECTEDVALUE ( DimDate[Year], "All Years" )
+    lineageTag: 11111111-0001-0001-0001-000000000113
+
+  column Value
+    dataType: int64
+    isHidden
+    formatString: 0
+    lineageTag: 11111111-0001-0001-0001-000000000190
+    summarizeBy: none
+    isNameInferred
+    sourceColumn: [Value]
+
+  partition _Measures = calculated
+    mode: import
+    source = { 1 }
+
+  annotation PBI_Id = 11111111000100010001000000000099

@@ -1,0 +1,17 @@
+relationships
+
+  relationship 11111111-aaaa-0001-0001-000000000001
+    fromColumn: FactShipments.ShipmentDate
+    toColumn: DimDate.Date
+
+  relationship 11111111-aaaa-0001-0001-000000000002
+    fromColumn: FactShipments.CustomerID
+    toColumn: DimCustomer.CustomerID
+
+  relationship 11111111-aaaa-0001-0001-000000000003
+    fromColumn: FactShipments.CarrierID
+    toColumn: DimCarrier.CarrierID
+
+  relationship 11111111-aaaa-0001-0001-000000000004
+    fromColumn: FactShipments.RouteID
+    toColumn: DimRoute.RouteID

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Amazon Ring Customer Support Analytics</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1920px;height:1080px;font-family:'Segoe UI',Arial,sans-serif;background:#EEF2F7;color:#1a1a1a;overflow:hidden}
+  .topbar{height:64px;background:linear-gradient(90deg,#16213E 0%,#1F3A6E 55%,#2D5BBF 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+  .topbar .title{font-size:26px;font-weight:600}.topbar .subtitle{font-size:13px;opacity:.85;margin-top:2px}
+  .topbar .right{font-size:13px;text-align:right;opacity:.95}
+  .filters{height:54px;background:#fff;border-bottom:1px solid #D6DCE4;display:flex;align-items:center;gap:14px;padding:0 24px}
+  .filter{display:flex;align-items:center;gap:8px;font-size:12px;color:#555}
+  .filter label{font-weight:600;color:#1F3A6E}.filter select{height:30px;border:1px solid #C9D6E2;border-radius:4px;padding:0 10px;font-size:12px;background:#F8FAFC;min-width:150px}
+  .canvas{padding:18px 22px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:120px 360px 360px;gap:16px;height:962px}
+  .card{background:#fff;border:1px solid #D6DCE4;border-radius:10px;box-shadow:0 1px 2px rgba(15,45,74,.06);padding:16px 18px}
+  .kpi .label{font-size:12px;color:#5a6a7a;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .kpi .value{font-size:38px;font-weight:700;color:#16213E;margin-top:8px;line-height:1}
+  .kpi .delta{margin-top:10px;font-size:12px;font-weight:600}.up{color:#107C41}.down{color:#C43E1C}.neutral{color:#5a6a7a}.mini{font-size:11px;color:#6b7a8a;margin-top:6px}
+  .panel-title{font-size:14px;font-weight:700;color:#1F3A6E;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .panel-title span{font-size:11px;color:#7a8694;font-weight:500}
+  .chart{display:flex;flex-direction:column}.span3{grid-column:span 3}.span2{grid-column:span 2}
+  .bars{flex:1;display:flex;align-items:flex-end;gap:8px;padding:10px 10px 0 10px;border-bottom:1px solid #D6DCE4;position:relative}
+  .gridline{position:absolute;left:0;right:0;border-top:1px dashed #E3E8EE;color:#8a96a3;font-size:10px;padding-left:4px}
+  .bar-group{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar-pair{display:flex;align-items:flex-end;gap:3px}
+  .bar{width:16px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#3B6FD4,#1F3A6E)}
+  .bar.esc{background:linear-gradient(180deg,#E46C0A,#C45100)}
+  .bar-label{margin-top:8px;font-size:10px;color:#5a6a7a;font-weight:600}
+  .hbars{flex:1;display:flex;flex-direction:column;justify-content:space-around;padding:8px 0}
+  .hrow{display:flex;align-items:center;gap:12px}.hname{width:165px;font-size:12px;color:#333;text-align:right}
+  .htrack{flex:1;height:24px;background:#EDF2F7;border-radius:4px;overflow:hidden}.hfill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px;font-weight:700}
+  .hval{width:56px;font-size:12px;font-weight:600;color:#1F3A6E}
+  table{width:100%;border-collapse:collapse;font-size:12px}th{background:#F3F5FB;color:#1F3A6E;text-align:left;padding:9px 10px;border-bottom:2px solid #D6DCE4;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  td{padding:9px 10px;border-bottom:1px solid #EDF0F4;color:#333}.badge{padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700}
+  .ok{background:#E7F4EE;color:#107C41}.warn{background:#FDF3E7;color:#C46A1C}.bad{background:#FBEAE8;color:#C43E1C}
+  .legend{display:flex;gap:16px;font-size:11px;color:#555;margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .donut{width:200px;height:200px;border-radius:50%;background:conic-gradient(#1F3A6E 0deg 162deg,#2D5BBF 162deg 292deg,#5B9BD5 292deg 349deg,#F2A900 349deg 360deg);position:relative}
+  .donut::after{content:'';position:absolute;inset:44px;background:#fff;border-radius:50%}
+  .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+  .donut-center .big{font-size:28px;font-weight:800;color:#16213E}.donut-center .small{font-size:11px;color:#6b7a8a}
+  .donut-wrap{flex:1;display:flex;align-items:center;justify-content:space-around}
+  .dlegend{display:flex;flex-direction:column;gap:10px;font-size:12px}.dlegend div{display:flex;align-items:center;gap:8px}
+  .sw{width:12px;height:12px;border-radius:3px}
+  .footer-note{position:absolute;bottom:10px;right:24px;font-size:10px;color:#7a8694}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <div class="title">Amazon Ring Customer Support Operations Analytics</div>
+      <div class="subtitle">Ticket Volume | SLA / TAT Compliance | Escalations & Issue Drivers | CSAT</div>
+    </div>
+    <div class="right">
+      <div><strong>Joshuah Roshan R</strong> | Customer Support Analytics (Portfolio Case Study)</div>
+      <div>Simulated CRM Ticket Data • Period: Jan 2026 – Feb 2026</div>
+    </div>
+  </div>
+  <div class="filters">
+    <div class="filter"><label>Month</label><select><option>All Months</option></select></div>
+    <div class="filter"><label>Priority</label><select><option>All Priorities</option></select></div>
+    <div class="filter"><label>Channel</label><select><option>All Channels (Phone/Chat/Email)</option></select></div>
+    <div class="filter"><label>Product</label><select><option>All Ring Products</option></select></div>
+    <div class="filter" style="margin-left:auto;color:#1F3A6E;font-weight:600">Last refresh: 28 Dec 2026 09:00 AM</div>
+  </div>
+  <div class="canvas">
+    <div class="card kpi"><div class="label">Total Tickets</div><div class="value">60</div><div class="delta neutral">Jan 2 – Feb 2 window</div><div class="mini">Phone 60% • Chat 25% • Email 15%</div></div>
+    <div class="card kpi"><div class="label">SLA Compliance %</div><div class="value">85.0%</div><div class="delta up">▲ Target: 85% (Met)</div><div class="mini">Target: Crit/High 4h, Med 8h, Low 24h</div></div>
+    <div class="card kpi"><div class="label">Avg Resolution Time</div><div class="value">4.6h</div><div class="delta down">▼ Lower on Chat vs Phone</div><div class="mini">Avg handle-to-close duration</div></div>
+    <div class="card kpi"><div class="label">Escalation Rate</div><div class="value" style="color:#C45100">15.0%</div><div class="delta down">9 tickets escalated to Tier 2</div><div class="mini">Device Offline & Alarm issues lead</div></div>
+    <div class="card kpi"><div class="label">Avg CSAT</div><div class="value">4.23</div><div class="delta up">★ Out of 5.0 (82% Top-Box)</div><div class="mini">CSAT 4–5 score rate: 82%</div></div>
+
+    <div class="card chart span3">
+      <div class="panel-title">Daily Ticket Volume vs Escalations <span>Bars = tickets/day (Jan 2 – Jan 31)</span></div>
+      <div class="bars">
+        <div class="gridline" style="top:8%"><span>4</span></div>
+        <div class="gridline" style="top:42%"><span>3</span></div>
+        <div class="gridline" style="top:76%"><span>2</span></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">2</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">3</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:120px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">4</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">5</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">6</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">7</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:120px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">8</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">9</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">10</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">11</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">12</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">13</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">14</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">15</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">16</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">17</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">18</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">19</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">20</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">21</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:120px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">22</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">23</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">24</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">25</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">26</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:45px"></div></div><div class="bar-label">27</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">28</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:90px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">29</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:60px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">30</div></div>
+        <div class="bar-group"><div class="bar-pair"><div class="bar" style="height:30px"></div><div class="bar esc" style="height:0px"></div></div><div class="bar-label">31</div></div>
+      </div>
+      <div class="legend"><span><span class="dot" style="background:#1F3A6E"></span>Tickets</span><span><span class="dot" style="background:#E46C0A"></span>Escalated Tickets</span></div>
+    </div>
+
+    <div class="card chart span2">
+      <div class="panel-title">SLA Compliance % by Priority <span>Met within SLA target</span></div>
+      <div class="hbars">
+        <div class="hrow"><div class="hname">Critical (4h SLA)</div><div class="htrack"><div class="hfill" style="width:50%;background:linear-gradient(90deg,#C43E1C,#E06C5C)">50%</div></div><div class="hval">50%</div></div>
+        <div class="hrow"><div class="hname">High (4h SLA)</div><div class="htrack"><div class="hfill" style="width:71.4%;background:linear-gradient(90deg,#F2A900,#E0A100)">71.4%</div></div><div class="hval">71.4%</div></div>
+        <div class="hrow"><div class="hname">Medium (8h SLA)</div><div class="htrack"><div class="hfill" style="width:100%;background:linear-gradient(90deg,#107C41,#3AAE8C)">100%</div></div><div class="hval">100%</div></div>
+        <div class="hrow"><div class="hname">Low (24h SLA)</div><div class="htrack"><div class="hfill" style="width:100%;background:linear-gradient(90deg,#107C41,#3AAE8C)">100%</div></div><div class="hval">100%</div></div>
+      </div>
+      <div style="font-size:11px;color:#777;margin-top:6px">High-priority device offline / alarm issues drive most SLA breaches → focus on troubleshooting SOP & Tier-2 routing.</div>
+    </div>
+
+    <div class="card chart span2">
+      <div class="panel-title">Channel Distribution <span>Support ticket share</span></div>
+      <div class="donut-wrap">
+        <div class="donut"><div class="donut-center"><div class="big">60</div><div class="small">Tickets</div></div></div>
+        <div class="dlegend">
+          <div><span class="sw" style="background:#1F3A6E"></span>Phone <strong style="margin-left:20px">60%</strong></div>
+          <div><span class="sw" style="background:#2D5BBF"></span>Chat <strong style="margin-left:26px">25%</strong></div>
+          <div><span class="sw" style="background:#5B9BD5"></span>Email <strong style="margin-left:24px">15%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chart span3">
+      <div class="panel-title">Recurring Issue Categories & SLA / CSAT Summary <span>Shared with supervisors for service improvement</span></div>
+      <table>
+        <thead><tr><th>Issue Category</th><th>Tickets</th><th>Share</th><th>Avg Resolution</th><th>SLA Compliance</th><th>Avg CSAT</th><th>Escalations</th><th>Insight / Action</th></tr></thead>
+        <tbody>
+          <tr><td>Setup & Installation</td><td>11</td><td>18.3%</td><td>3.1h</td><td>90.9%</td><td>4.45</td><td>2</td><td><span class="badge ok">Strong</span> Keep quick-start guide</td></tr>
+          <tr><td>Connectivity / Wi-Fi</td><td>10</td><td>16.7%</td><td>1.8h</td><td>90.0%</td><td>4.40</td><td>1</td><td><span class="badge ok">Strong</span> Wi-Fi band step in SOP</td></tr>
+          <tr><td>Subscription / Billing</td><td>9</td><td>15.0%</td><td>14.2h</td><td>77.8%</td><td>3.56</td><td>2</td><td><span class="badge warn">Review</span> Clarify Ring Protect steps</td></tr>
+          <tr><td>Device Offline</td><td>7</td><td>11.7%</td><td>9.5h</td><td>57.1%</td><td>3.14</td><td>5</td><td><span class="badge bad">Action needed</span> Early Tier-2 escalation</td></tr>
+          <tr><td>Account / App Setup</td><td>7</td><td>11.7%</td><td>0.9h</td><td>100%</td><td>4.71</td><td>0</td><td><span class="badge ok">Strong</span> High FCR on chat</td></tr>
+          <tr><td>Motion / Video Quality</td><td>6</td><td>10.0%</td><td>1.6h</td><td>100%</td><td>4.17</td><td>0</td><td><span class="badge ok">Strong</span> Share placement tips</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer-note">Built by R. Joshuah Roshan • Customer Support Operations Analytics • Simulated CRM data (no confidential employer data)</div>
+</body>
+</html>

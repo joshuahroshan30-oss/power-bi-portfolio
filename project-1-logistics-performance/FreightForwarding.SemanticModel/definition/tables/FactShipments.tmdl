@@ -1,0 +1,143 @@
+table FactShipments
+  lineageTag: 11111111-0001-0001-0001-000000000005
+
+  column ShipmentID
+    dataType: string
+    isKey
+    lineageTag: 11111111-0001-0001-0001-000000000051
+    summarizeBy: none
+    sourceColumn: ShipmentID
+
+  column ShipmentDate
+    dataType: dateTime
+    formatString: Long Date
+    lineageTag: 11111111-0001-0001-0001-000000000052
+    summarizeBy: none
+    sourceColumn: ShipmentDate
+
+  column DeliveryDate
+    dataType: dateTime
+    formatString: Long Date
+    lineageTag: 11111111-0001-0001-0001-000000000053
+    summarizeBy: none
+    sourceColumn: DeliveryDate
+
+  column ExpectedDeliveryDate
+    dataType: dateTime
+    formatString: Long Date
+    lineageTag: 11111111-0001-0001-0001-000000000054
+    summarizeBy: none
+    sourceColumn: ExpectedDeliveryDate
+
+  column CustomerID
+    dataType: string
+    isHidden
+    lineageTag: 11111111-0001-0001-0001-000000000055
+    summarizeBy: none
+    sourceColumn: CustomerID
+
+  column CarrierID
+    dataType: string
+    isHidden
+    lineageTag: 11111111-0001-0001-0001-000000000056
+    summarizeBy: none
+    sourceColumn: CarrierID
+
+  column RouteID
+    dataType: string
+    isHidden
+    lineageTag: 11111111-0001-0001-0001-000000000057
+    summarizeBy: none
+    sourceColumn: RouteID
+
+  column ServiceType
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000058
+    summarizeBy: none
+    sourceColumn: ServiceType
+
+  column WeightKG
+    dataType: double
+    lineageTag: 11111111-0001-0001-0001-000000000059
+    summarizeBy: sum
+    sourceColumn: WeightKG
+
+  column Pieces
+    dataType: int64
+    formatString: 0
+    lineageTag: 11111111-0001-0001-0001-00000000005a
+    summarizeBy: sum
+    sourceColumn: Pieces
+
+  column FreightCostUSD
+    dataType: double
+    formatString: \$#,0.00
+    lineageTag: 11111111-0001-0001-0001-00000000005b
+    summarizeBy: sum
+    sourceColumn: FreightCostUSD
+
+  column FuelSurchargeUSD
+    dataType: double
+    formatString: \$#,0.00
+    lineageTag: 11111111-0001-0001-0001-00000000005c
+    summarizeBy: sum
+    sourceColumn: FuelSurchargeUSD
+
+  column Status
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-00000000005d
+    summarizeBy: none
+    sourceColumn: Status
+
+  column TotalCostUSD
+    dataType: double
+    formatString: \$#,0.00
+    lineageTag: 11111111-0001-0001-0001-00000000005e
+    summarizeBy: sum
+    sourceColumn: TotalCostUSD
+
+  column TransitDays
+    dataType: int64
+    formatString: 0
+    lineageTag: 11111111-0001-0001-0001-00000000005f
+    summarizeBy: sum
+    sourceColumn: TransitDays
+
+  column OnTimeFlag
+    dataType: int64
+    isHidden
+    formatString: 0
+    lineageTag: 11111111-0001-0001-0001-000000000060
+    summarizeBy: sum
+    sourceColumn: OnTimeFlag
+
+  column DelayDays
+    dataType: int64
+    formatString: 0
+    lineageTag: 11111111-0001-0001-0001-000000000061
+    summarizeBy: sum
+    sourceColumn: DelayDays
+
+  column ShipmentMonth
+    dataType: dateTime
+    formatString: Long Date
+    lineageTag: 11111111-0001-0001-0001-000000000062
+    summarizeBy: none
+    sourceColumn: ShipmentMonth
+
+  partition FactShipments = m
+    mode: import
+    source =
+      let
+        Source = Csv.Document(File.Contents("data/shipments.csv"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+        Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+        Typed = Table.TransformColumnTypes(Promoted,{{"ShipmentID", type text}, {"ShipmentDate", type date}, {"DeliveryDate", type date}, {"CustomerID", type text}, {"CarrierID", type text}, {"RouteID", type text}, {"ServiceType", type text}, {"WeightKG", type number}, {"Pieces", Int64.Type}, {"FreightCostUSD", type number}, {"FuelSurchargeUSD", type number}, {"ExpectedDeliveryDate", type date}, {"Status", type text}}),
+        AddTotalCost = Table.AddColumn(Typed, "TotalCostUSD", each [FreightCostUSD] + [FuelSurchargeUSD], type number),
+        AddTransitDays = Table.AddColumn(AddTotalCost, "TransitDays", each Duration.Days([DeliveryDate] - [ShipmentDate]), Int64.Type),
+        AddOnTime = Table.AddColumn(AddTransitDays, "OnTimeFlag", each if [DeliveryDate] <= [ExpectedDeliveryDate] then 1 else 0, Int64.Type),
+        AddDelayDays = Table.AddColumn(AddOnTime, "DelayDays", each Number.Max({Duration.Days([DeliveryDate] - [ExpectedDeliveryDate]), 0}), Int64.Type),
+        AddMonth = Table.AddColumn(AddDelayDays, "ShipmentMonth", each Date.StartOfMonth([ShipmentDate]), type date)
+      in
+        AddMonth
+
+  annotation PBI_ResultType = Table

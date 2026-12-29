@@ -1,0 +1,45 @@
+table DimCarrier
+  lineageTag: 11111111-0001-0001-0001-000000000003
+
+  column CarrierID
+    dataType: string
+    isKey
+    lineageTag: 11111111-0001-0001-0001-000000000031
+    summarizeBy: none
+    sourceColumn: CarrierID
+
+  column CarrierName
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000032
+    summarizeBy: none
+    sourceColumn: CarrierName
+
+  column Mode
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000033
+    summarizeBy: none
+    sourceColumn: Mode
+
+  column ContractRatePerKG_USD
+    dataType: double
+    lineageTag: 11111111-0001-0001-0001-000000000034
+    summarizeBy: none
+    sourceColumn: ContractRatePerKG_USD
+
+  column Region
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000035
+    summarizeBy: none
+    sourceColumn: Region
+
+  partition DimCarrier = m
+    mode: import
+    source =
+      let
+        Source = Csv.Document(File.Contents("data/carriers.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+        Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+        Typed = Table.TransformColumnTypes(Promoted,{{"CarrierID", type text}, {"CarrierName", type text}, {"Mode", type text}, {"ContractRatePerKG_USD", type number}, {"Region", type text}})
+      in
+        Typed
+
+  annotation PBI_ResultType = Table

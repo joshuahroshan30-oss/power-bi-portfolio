@@ -1,0 +1,51 @@
+table DimCustomer
+  lineageTag: 11111111-0001-0001-0001-000000000002
+
+  column CustomerID
+    dataType: string
+    isKey
+    lineageTag: 11111111-0001-0001-0001-000000000021
+    summarizeBy: none
+    sourceColumn: CustomerID
+
+  column CustomerName
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000022
+    summarizeBy: none
+    sourceColumn: CustomerName
+
+  column Industry
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000023
+    summarizeBy: none
+    sourceColumn: Industry
+
+  column City
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000024
+    summarizeBy: none
+    sourceColumn: City
+
+  column Country
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000025
+    summarizeBy: none
+    sourceColumn: Country
+
+  column AccountManager
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000026
+    summarizeBy: none
+    sourceColumn: AccountManager
+
+  partition DimCustomer = m
+    mode: import
+    source =
+      let
+        Source = Csv.Document(File.Contents("data/customers.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+        Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+        Typed = Table.TransformColumnTypes(Promoted,{{"CustomerID", type text}, {"CustomerName", type text}, {"Industry", type text}, {"City", type text}, {"Country", type text}, {"AccountManager", type text}})
+      in
+        Typed
+
+  annotation PBI_ResultType = Table

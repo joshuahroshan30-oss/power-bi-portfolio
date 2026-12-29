@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Yacht Procurement & Supply Chain Analytics</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1920px;height:1080px;font-family:'Segoe UI',Arial,sans-serif;background:#EEF3F7;color:#1a1a1a;overflow:hidden}
+  .topbar{height:64px;background:linear-gradient(90deg,#0B3D2E 0%,#116149 55%,#1A8A6A 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+  .topbar .title{font-size:26px;font-weight:600}.topbar .subtitle{font-size:13px;opacity:.85;margin-top:2px}
+  .topbar .right{font-size:13px;text-align:right;opacity:.95}
+  .filters{height:54px;background:#fff;border-bottom:1px solid #D6DCE4;display:flex;align-items:center;gap:14px;padding:0 24px}
+  .filter{display:flex;align-items:center;gap:8px;font-size:12px;color:#555}
+  .filter label{font-weight:600;color:#116149}.filter select{height:30px;border:1px solid #C9D6E2;border-radius:4px;padding:0 10px;font-size:12px;background:#F8FAFC;min-width:150px}
+  .canvas{padding:18px 22px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:120px 360px 360px;gap:16px;height:962px}
+  .card{background:#fff;border:1px solid #D6DCE4;border-radius:10px;box-shadow:0 1px 2px rgba(15,45,74,.06);padding:16px 18px}
+  .kpi .label{font-size:12px;color:#5a6a7a;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .kpi .value{font-size:36px;font-weight:700;color:#0F2D4A;margin-top:8px;line-height:1}
+  .kpi .delta{margin-top:10px;font-size:12px;font-weight:600}.up{color:#107C41}.down{color:#C43E1C}.neutral{color:#5a6a7a}.mini{font-size:11px;color:#6b7a8a;margin-top:6px}
+  .panel-title{font-size:14px;font-weight:700;color:#116149;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .panel-title span{font-size:11px;color:#7a8694;font-weight:500}
+  .chart{display:flex;flex-direction:column}.span3{grid-column:span 3}.span2{grid-column:span 2}
+  .bars{flex:1;display:flex;align-items:flex-end;gap:22px;padding:10px 10px 0 10px;border-bottom:1px solid #D6DCE4;position:relative}
+  .gridline{position:absolute;left:0;right:0;border-top:1px dashed #E3E8EE;color:#8a96a3;font-size:10px;padding-left:4px}
+  .bar-group{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar{width:34px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#1A8A6A,#116149)}
+  .bar-label{margin-top:8px;font-size:11px;color:#5a6a7a;font-weight:600}
+  .hbars{flex:1;display:flex;flex-direction:column;justify-content:space-around;padding:8px 0}
+  .hrow{display:flex;align-items:center;gap:12px}.hname{width:170px;font-size:12px;color:#333;text-align:right}
+  .htrack{flex:1;height:22px;background:#EDF2F7;border-radius:4px;overflow:hidden}.hfill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:10px;font-weight:700}
+  .hval{width:54px;font-size:12px;font-weight:600;color:#116149}
+  table{width:100%;border-collapse:collapse;font-size:12px}th{background:#F3F8F6;color:#116149;text-align:left;padding:9px 10px;border-bottom:2px solid #D6DCE4;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  td{padding:9px 10px;border-bottom:1px solid #EDF0F4;color:#333}.badge{padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700}
+  .ok{background:#E7F4EE;color:#107C41}.warn{background:#FDF3E7;color:#C46A1C}.bad{background:#FBEAE8;color:#C43E1C}
+  .legend{display:flex;gap:16px;font-size:11px;color:#555;margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .footer-note{position:absolute;bottom:10px;right:24px;font-size:10px;color:#7a8694}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <div class="title">Yacht Export & Import Procurement and Supply Chain Analytics</div>
+      <div class="subtitle">Procurement Spend | Supplier Performance | Inventory Risk | PO Status</div>
+    </div>
+    <div class="right">
+      <div><strong>Joshuah Roshan R</strong> | Data Analyst / Power BI Developer</div>
+      <div>Portfolio Case Study (Simulated ERP Data) • Period: Jan 2022 – Jul 2023</div>
+    </div>
+  </div>
+  <div class="filters">
+    <div class="filter"><label>Year</label><select><option>2022–2023 (All)</option></select></div>
+    <div class="filter"><label>Supplier</label><select><option>All Suppliers</option></select></div>
+    <div class="filter"><label>Yacht Project</label><select><option>All Projects</option></select></div>
+    <div class="filter"><label>Category</label><select><option>All Categories</option></select></div>
+    <div class="filter" style="margin-left:auto;color:#116149;font-weight:600">Last refresh: 28 Dec 2026 09:00 AM</div>
+  </div>
+  <div class="canvas">
+    <div class="card kpi"><div class="label">Total Spend (AED)</div><div class="value">3.92M</div><div class="delta neutral">36 purchase orders</div><div class="mini">Incl. freight: AED 74.7K</div></div>
+    <div class="card kpi"><div class="label">On-Time PO %</div><div class="value">72.2%</div><div class="delta down">▼ 7.8 pp below 80% target</div><div class="mini">26 of 36 POs received on/before ETA</div></div>
+    <div class="card kpi"><div class="label">Avg Lead Time</div><div class="value">28.4d</div><div class="delta down">▲ +3.1 days vs planned</div><div class="mini">Planned avg: 25.3 days</div></div>
+    <div class="card kpi"><div class="label">Short Receipts</div><div class="value" style="color:#C46A1C">3</div><div class="delta down">8.3% of orders short-received</div><div class="mini">Qty received &lt; qty ordered</div></div>
+    <div class="card kpi"><div class="label">Inventory At Risk</div><div class="value" style="color:#C43E1C">5</div><div class="delta down">2 stock-out • 3 below reorder point</div><div class="mini">Out of 12 tracked critical parts</div></div>
+
+    <div class="card chart span3">
+      <div class="panel-title">Monthly Procurement Spend (AED) <span>PO value + freight by PO month</span></div>
+      <div class="bars">
+        <div class="gridline" style="top:8%"><span>400K</span></div>
+        <div class="gridline" style="top:38%"><span>250K</span></div>
+        <div class="gridline" style="top:68%"><span>100K</span></div>
+        <div class="bar-group"><div class="bar" style="height:130px"></div><div class="bar-label">Jan'22</div></div>
+        <div class="bar-group"><div class="bar" style="height:165px"></div><div class="bar-label">Feb</div></div>
+        <div class="bar-group"><div class="bar" style="height:105px"></div><div class="bar-label">Mar</div></div>
+        <div class="bar-group"><div class="bar" style="height:118px"></div><div class="bar-label">Apr</div></div>
+        <div class="bar-group"><div class="bar" style="height:210px"></div><div class="bar-label">May</div></div>
+        <div class="bar-group"><div class="bar" style="height:90px"></div><div class="bar-label">Jun</div></div>
+        <div class="bar-group"><div class="bar" style="height:120px"></div><div class="bar-label">Jul</div></div>
+        <div class="bar-group"><div class="bar" style="height:240px;background:linear-gradient(180deg,#2EA67A,#168060)"></div><div class="bar-label">Aug</div></div>
+        <div class="bar-group"><div class="bar" style="height:175px"></div><div class="bar-label">Sep</div></div>
+        <div class="bar-group"><div class="bar" style="height:145px"></div><div class="bar-label">Oct</div></div>
+        <div class="bar-group"><div class="bar" style="height:110px"></div><div class="bar-label">Nov</div></div>
+        <div class="bar-group"><div class="bar" style="height:185px"></div><div class="bar-label">Dec</div></div>
+      </div>
+      <div class="legend"><span><span class="dot" style="background:#116149"></span>PO Spend (AED)</span><span style="color:#777">Peak in Aug driven by Propeller Shaft + Navigation Radar orders</span></div>
+    </div>
+
+    <div class="card chart span2">
+      <div class="panel-title">Supplier On-Time Delivery % <span>Target: 80%</span></div>
+      <div class="hbars">
+        <div class="hrow"><div class="hname">HarborFast Spares (UAE)</div><div class="htrack"><div class="hfill" style="width:100%;background:linear-gradient(90deg,#107C41,#2E8B57)">100%</div></div><div class="hval">100%</div></div>
+        <div class="hrow"><div class="hname">Gulf Marine Supplies (UAE)</div><div class="htrack"><div class="hfill" style="width:83.3%;background:linear-gradient(90deg,#1A8A6A,#3AAE8C)">83.3%</div></div><div class="hval">83.3%</div></div>
+        <div class="hrow"><div class="hname">Portside Consumables (UAE)</div><div class="htrack"><div class="hfill" style="width:75%;background:linear-gradient(90deg,#F2A900,#E0A100)">75.0%</div></div><div class="hval">75.0%</div></div>
+        <div class="hrow"><div class="hname">OceanTech Electronics (UK)</div><div class="htrack"><div class="hfill" style="width:66.7%;background:linear-gradient(90deg,#E07A2F,#D86C2A)">66.7%</div></div><div class="hval">66.7%</div></div>
+        <div class="hrow"><div class="hname">MedYacht Components (IT)</div><div class="htrack"><div class="hfill" style="width:60%;background:linear-gradient(90deg,#D86C2A,#C43E1C)">60.0%</div></div><div class="hval">60.0%</div></div>
+        <div class="hrow"><div class="hname">BlueOcean Systems (DE)</div><div class="htrack"><div class="hfill" style="width:60%;background:linear-gradient(90deg,#D86C2A,#C43E1C)">60.0%</div></div><div class="hval">60.0%</div></div>
+      </div>
+    </div>
+
+    <div class="card chart span3">
+      <div class="panel-title">Inventory Risk & Reorder Watchlist <span>Critical marine spares / equipment</span></div>
+      <table>
+        <thead><tr><th>Part</th><th>Category</th><th>On Hand</th><th>On Order</th><th>Reorder Point</th><th>Unit Cost (AED)</th><th>Risk</th></tr></thead>
+        <tbody>
+          <tr><td>Thruster Control Unit</td><td>Propulsion Systems</td><td>0</td><td>1</td><td>1</td><td>98,500</td><td><span class="badge bad">Stock-Out</span></td></tr>
+          <tr><td>Navigation Radar Unit</td><td>Electrical & Navigation</td><td>1</td><td>3</td><td>2</td><td>48,200</td><td><span class="badge bad">Below Reorder</span></td></tr>
+          <tr><td>GPS Chartplotter</td><td>Electronics</td><td>1</td><td>2</td><td>2</td><td>38,900</td><td><span class="badge bad">Below Reorder</span></td></tr>
+          <tr><td>Generator Control Module</td><td>Electrical & Navigation</td><td>2</td><td>4</td><td>3</td><td>26,500</td><td><span class="badge warn">Below Reorder</span></td></tr>
+          <tr><td>Hydraulic Hose Kit</td><td>Engine & Mechanical</td><td>3</td><td>5</td><td>4</td><td>18,400</td><td><span class="badge warn">Below Reorder</span></td></tr>
+          <tr><td>Oil Pump Assembly</td><td>Engine & Mechanical</td><td>5</td><td>8</td><td>6</td><td>7,800</td><td><span class="badge warn">Watch</span></td></tr>
+          <tr><td>Life Raft Canister</td><td>Deck & Safety</td><td>9</td><td>14</td><td>12</td><td>3,200</td><td><span class="badge warn">Watch</span></td></tr>
+          <tr><td>Marine Lubricant Drum</td><td>Consumables</td><td>28</td><td>0</td><td>20</td><td>2,100</td><td><span class="badge ok">Healthy</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card chart span2">
+      <div class="panel-title">Spend by Category (AED) <span>Share of total procurement spend</span></div>
+      <div class="hbars">
+        <div class="hrow"><div class="hname">Propulsion Systems</div><div class="htrack"><div class="hfill" style="width:92%;background:linear-gradient(90deg,#0F5E46,#1A8A6A)">AED 1.10M</div></div><div class="hval">28.1%</div></div>
+        <div class="hrow"><div class="hname">Electrical & Navigation</div><div class="htrack"><div class="hfill" style="width:78%;background:linear-gradient(90deg,#1A8A6A,#3AAE8C)">AED 0.93M</div></div><div class="hval">23.7%</div></div>
+        <div class="hrow"><div class="hname">Engine & Mechanical</div><div class="htrack"><div class="hfill" style="width:62%;background:linear-gradient(90deg,#2E9E80,#5BC4A8)">AED 0.74M</div></div><div class="hval">18.9%</div></div>
+        <div class="hrow"><div class="hname">Electronics</div><div class="htrack"><div class="hfill" style="width:54%;background:linear-gradient(90deg,#5B9BD5,#7BAFD4)">AED 0.64M</div></div><div class="hval">16.3%</div></div>
+        <div class="hrow"><div class="hname">Deck & Safety</div><div class="htrack"><div class="hfill" style="width:36%;background:linear-gradient(90deg,#8FAADC,#B4C6E7)">AED 0.43M</div></div><div class="hval">11.0%</div></div>
+        <div class="hrow"><div class="hname">Consumables</div><div class="htrack"><div class="hfill" style="width:10%;background:linear-gradient(90deg,#A5A5A5,#C0C0C0)">AED 0.08M</div></div><div class="hval">2.0%</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note">Built by R. Joshuah Roshan • Power BI / DAX / Power Query / SQL Server • Simulated portfolio data (no confidential employer data)</div>
+</body>
+</html>

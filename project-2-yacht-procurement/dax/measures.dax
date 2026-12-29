@@ -1,0 +1,38 @@
+-- DAX Measures: Yacht Export & Import Procurement and Supply Chain Analytics
+-- Model: FactPO + DimDate + DimSupplier + DimPart
+
+Total POs = COUNTROWS ( FactPO )
+
+Total Spend (AED) = SUM ( FactPO[TotalPOValueAED] )
+
+Total Freight (AED) = SUM ( FactPO[FreightAED] )
+
+Avg PO Value (AED) = DIVIDE ( [Total Spend (AED)], [Total POs], 0 )
+
+On-Time POs = CALCULATE ( [Total POs], FactPO[OnTimeFlag] = 1 )
+On-Time PO % = DIVIDE ( [On-Time POs], [Total POs], 0 )
+
+Short Receipts = CALCULATE ( [Total POs], FactPO[ShortReceiptFlag] = 1 )
+Short Receipt % = DIVIDE ( [Short Receipts], [Total POs], 0 )
+
+Avg Actual Lead Time (Days) = AVERAGEX ( FactPO, FactPO[ActualLeadTimeDays] )
+Avg Planned Lead Time (Days) = AVERAGEX ( FactPO, FactPO[PlannedLeadTimeDays] )
+Lead Time Variance (Days) = [Avg Actual Lead Time (Days)] - [Avg Planned Lead Time (Days) ]
+
+Spend YTD (AED) = TOTALYTD ( [Total Spend (AED)], DimDate[Date] )
+Spend MTD (AED) = TOTALMTD ( [Total Spend (AED)], DimDate[Date] )
+
+Spend LY (AED) = CALCULATE ( [Total Spend (AED)], DATEADD ( DimDate[Date], -1, YEAR ) )
+Spend YoY % = DIVIDE ( [Total Spend (AED)] - [Spend LY (AED)], [Spend LY (AED)], 0 )
+
+-- Inventory risk (from DimPart snapshot)
+Stock-Out Parts = CALCULATE ( COUNTROWS ( DimPart ), DimPart[StockOnHand] = 0 )
+Below Reorder Parts = CALCULATE ( COUNTROWS ( DimPart ), DimPart[StockOnHand] <= DimPart[ReorderPoint] )
+Inventory Value (AED) = SUMX ( DimPart, DimPart[StockOnHand] * DimPart[StdUnitCostAED] )
+
+Supplier On-Time % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( FactPO ), FactPO[OnTimeFlag] = 1 ),
+    COUNTROWS ( FactPO ),
+    0
+)

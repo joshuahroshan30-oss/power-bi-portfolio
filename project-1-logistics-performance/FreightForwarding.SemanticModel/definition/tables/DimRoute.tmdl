@@ -1,0 +1,53 @@
+table DimRoute
+  lineageTag: 11111111-0001-0001-0001-000000000004
+
+  column RouteID
+    dataType: string
+    isKey
+    lineageTag: 11111111-0001-0001-0001-000000000041
+    summarizeBy: none
+    sourceColumn: RouteID
+
+  column Origin
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000042
+    summarizeBy: none
+    sourceColumn: Origin
+
+  column Destination
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000043
+    summarizeBy: none
+    sourceColumn: Destination
+
+  column DistanceKM
+    dataType: int64
+    formatString: 0
+    lineageTag: 11111111-0001-0001-0001-000000000044
+    summarizeBy: none
+    sourceColumn: DistanceKM
+
+  column StandardTransitDays
+    dataType: int64
+    formatString: 0
+    lineageTag: 11111111-0001-0001-0001-000000000045
+    summarizeBy: none
+    sourceColumn: StandardTransitDays
+
+  column Lane
+    dataType: string
+    lineageTag: 11111111-0001-0001-0001-000000000046
+    summarizeBy: none
+    sourceColumn: Lane
+
+  partition DimRoute = m
+    mode: import
+    source =
+      let
+        Source = Csv.Document(File.Contents("data/routes.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+        Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+        Typed = Table.TransformColumnTypes(Promoted,{{"RouteID", type text}, {"Origin", type text}, {"Destination", type text}, {"DistanceKM", Int64.Type}, {"StandardTransitDays", Int64.Type}, {"Lane", type text}})
+      in
+        Typed
+
+  annotation PBI_ResultType = Table

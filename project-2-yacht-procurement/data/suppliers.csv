@@ -1,0 +1,7 @@
+SupplierID,SupplierName,Country,Category,LeadTimeDaysStd,ContactEmail
+SUP01,Gulf Marine Supplies,UAE,Engine & Mechanical,20,orders@gulfmarine.ae
+SUP02,MedYacht Components,Italy,Electrical & Navigation,28,sales@medyacht.it
+SUP03,HarborFast Spares,UAE,Deck & Safety,18,procurement@harborfast.ae
+SUP04,BlueOcean Systems,Germany,Propulsion Systems,35,export@blueocean.de
+SUP05,Portside Consumables,UAE,Consumables,14,sales@portside.ae
+SUP06,OceanTech Electronics,UK,Electronics,25,orders@oceantech.co.uk
