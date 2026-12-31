@@ -277,6 +277,26 @@ $targets = @(
     @{ Kpi = $kpi3; Dir = (Join-Path $p3Dir 'documentation\kpi-summary.json') }
 )
 
+function ConvertTo-CanonicalJson($value) {
+    if ($null -eq $value) { return 'null' }
+    if ($value -is [System.Collections.IDictionary]) {
+        $pairs = foreach ($k in $value.Keys) { '"' + $k + '":' + (ConvertTo-CanonicalJson $value[$k]) }
+        return '{' + ($pairs -join ',') + '}'
+    }
+    if ($value -is [System.Management.Automation.PSCustomObject]) {
+        $pairs = foreach ($prop in $value.PSObject.Properties) { '"' + $prop.Name + '":' + (ConvertTo-CanonicalJson $prop.Value) }
+        return '{' + ($pairs -join ',') + '}'
+    }
+    if ($value -is [string]) { return (ConvertTo-Json $value -Compress) }
+    if ($value -is [bool]) { if ($value) { return 'true' } else { return 'false' } }
+    if ($value -is [System.Collections.IEnumerable]) {
+        $items = foreach ($item in $value) { ConvertTo-CanonicalJson $item }
+        return '[' + ($items -join ',') + ']'
+    }
+    if ($value -is [ValueType]) { return ([double]$value).ToString('R', [System.Globalization.CultureInfo]::InvariantCulture) }
+    return (ConvertTo-Json $value -Compress -Depth 8)
+}
+
 $mismatches = @()
 foreach ($tItem in $targets) {
     $json = ($tItem.Kpi | ConvertTo-Json -Depth 8)
@@ -285,8 +305,9 @@ foreach ($tItem in $targets) {
             $mismatches += "Missing $($tItem.Dir)"
         } else {
             $existing = (Get-Content $tItem.Dir -Raw) | ConvertFrom-Json
-            $existingCanonical = ($existing | ConvertTo-Json -Depth 8)
-            if ($existingCanonical -ne $json) {
+            $existingCanonical = ConvertTo-CanonicalJson $existing
+            $freshCanonical = ConvertTo-CanonicalJson $tItem.Kpi
+            if ($existingCanonical -ne $freshCanonical) {
                 $mismatches += "KPI summary out of date for $($tItem.Kpi.Project) - run tools/Measure-KPIs.ps1"
             }
         }
