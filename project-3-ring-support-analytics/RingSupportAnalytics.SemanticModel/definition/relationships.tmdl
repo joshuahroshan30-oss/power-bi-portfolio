@@ -1,0 +1,18 @@
+relationship 8946f58d-b923-7925-b9ca-3cb7d6ddd074
+	fromColumn: FactTickets.CreatedDateOnly
+	toColumn: DimDate.Date
+
+relationship 1cb1e09d-3bc1-2f8b-90b9-18ec104c0670
+	fromColumn: FactTickets.AgentID
+	toColumn: DimAgent.AgentID
+
+relationship 24c1a828-110d-4ee0-aad4-981e3e0f2246
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactTickets.CreatedDate
+	toColumn: LocalDateTable_44fde615-b4ca-4ede-81d4-ffbf5e6a95bc.Date
+
+relationship 98ca7474-21ff-4f31-b571-b1b0d9989187
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactTickets.ResolvedDate
+	toColumn: LocalDateTable_384fc939-7f59-4e07-a83e-5cdc8757f5f1.Date
+

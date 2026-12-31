@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "RingSupportAnalytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "adfa4298-9d9c-581f-6857-6f37e7bf0e50"
+  }
+}

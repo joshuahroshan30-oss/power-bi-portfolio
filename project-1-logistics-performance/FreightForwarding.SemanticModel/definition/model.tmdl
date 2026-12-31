@@ -1,11 +1,16 @@
 model Model
-  culture: en-US
-  defaultPowerBIDataSourceVersion: powerBI_V3
-  sourceQueryCulture: en-US
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
 
-annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
+annotation PBI_ProTooling = ["DevMode", "TMDLView_Desktop"]
 
-annotation PBIDesktopVersion = 2.145.1105.0 (25.07)+decbc46fce458c5b8d5109d6f32a743f2ac949c8
+annotation PBI_QueryOrder = ["DimDate","DimCustomer","DimCarrier","DimRoute","FactShipments","pDataFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
 
 ref table DimDate
 ref table DimCustomer
@@ -13,5 +18,10 @@ ref table DimCarrier
 ref table DimRoute
 ref table FactShipments
 ref table _Measures
+ref table DateTableTemplate_b0729e7d-3736-4907-b269-7a9c364b101d
+ref table LocalDateTable_746443db-f242-42f3-9189-1ce946777e44
+ref table LocalDateTable_c553dc1f-d0c2-47b1-82ce-16f80717e6c3
+ref table LocalDateTable_4cfe5870-63d4-4e37-9d7a-779c9d67f66a
 
 ref cultureInfo en-US
+

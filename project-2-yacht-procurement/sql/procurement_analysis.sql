@@ -1,4 +1,4 @@
--- Yacht Export & Import Procurement and Supply Chain Analytics
+﻿-- Yacht Export & Import Procurement and Supply Chain Analytics
 -- SQL Server extraction / validation script
 -- Author: R. Joshuah Roshan
 

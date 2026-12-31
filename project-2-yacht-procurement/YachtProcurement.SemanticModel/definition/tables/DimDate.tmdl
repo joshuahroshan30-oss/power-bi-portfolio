@@ -1,0 +1,77 @@
+table DimDate
+	lineageTag: cda36a8f-1362-5f5c-96a2-12fc2b89229b
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: bd8ff97d-3497-004c-e36d-462725d7c58b
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 30e13172-52cd-f5be-f32a-8d8bbd6c1168
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: 1b5f5cb7-06cb-0428-7973-61cd0921c0e7
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column MonthName
+		dataType: string
+		lineageTag: 32580031-7d51-2636-92d9-2d5110d36108
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+	column MonthNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1e1aa58d-a6ad-36e2-b18d-1fc2b2049fae
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column MonthYear
+		dataType: string
+		lineageTag: 27e70325-0c72-ba0d-d0a6-d2ea6ec662b9
+		summarizeBy: none
+		sourceColumn: MonthYear
+		sortByColumn: MonthYearSort
+
+	column MonthYearSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bed8704a-c47f-ff14-2774-34120ce32a7a
+		summarizeBy: none
+		sourceColumn: MonthYearSort
+
+	column WeekOfYear
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5bfc33c-edc6-2190-9f88-7c545fdc8860
+		summarizeBy: none
+		sourceColumn: WeekOfYear
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pDataFolder & "date_dimension.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthName", type text}, {"MonthNumber", Int64.Type}, {"MonthYear", type text}, {"MonthYearSort", Int64.Type}, {"WeekOfYear", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

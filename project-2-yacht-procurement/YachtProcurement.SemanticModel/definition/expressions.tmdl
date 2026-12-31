@@ -1,0 +1,5 @@
+expression pDataFolder = "C:/Users/Administrator/OneDrive/Documents/Default Project/portfolio/project-2-yacht-procurement/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: adfa4298-9d9c-581f-6857-6f37e7bf0e50
+
+	annotation PBI_ResultType = Text
+

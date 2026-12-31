@@ -1,0 +1,21 @@
+name: Validate portfolio
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate CSVs, Power BI files and documentation
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run portfolio checks
+        shell: pwsh
+        run: ./tools/Test-Portfolio.ps1

@@ -1,53 +1,59 @@
 table DimRoute
-  lineageTag: 11111111-0001-0001-0001-000000000004
+	lineageTag: 3242bc44-f7e0-61b6-a6af-c7bb6c481255
 
-  column RouteID
-    dataType: string
-    isKey
-    lineageTag: 11111111-0001-0001-0001-000000000041
-    summarizeBy: none
-    sourceColumn: RouteID
+	column RouteID
+		dataType: string
+		isKey
+		lineageTag: dce2f3ed-2c09-fac3-4957-462ebe46332d
+		summarizeBy: none
+		sourceColumn: RouteID
 
-  column Origin
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000042
-    summarizeBy: none
-    sourceColumn: Origin
+	column Origin
+		dataType: string
+		lineageTag: 0db549a5-3b7e-d1c4-43e9-15392c45be5a
+		summarizeBy: none
+		sourceColumn: Origin
 
-  column Destination
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000043
-    summarizeBy: none
-    sourceColumn: Destination
+	column Destination
+		dataType: string
+		lineageTag: a24585d8-0040-62ac-3e71-e4470f967ae5
+		summarizeBy: none
+		sourceColumn: Destination
 
-  column DistanceKM
-    dataType: int64
-    formatString: 0
-    lineageTag: 11111111-0001-0001-0001-000000000044
-    summarizeBy: none
-    sourceColumn: DistanceKM
+	column DistanceKM
+		dataType: int64
+		formatString: #,0
+		lineageTag: d767e21e-5b32-6354-ef64-c65c8a4735bb
+		summarizeBy: none
+		sourceColumn: DistanceKM
 
-  column StandardTransitDays
-    dataType: int64
-    formatString: 0
-    lineageTag: 11111111-0001-0001-0001-000000000045
-    summarizeBy: none
-    sourceColumn: StandardTransitDays
+	column StandardTransitDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 446beef4-72ce-b724-92ba-0803788ac3b2
+		summarizeBy: none
+		sourceColumn: StandardTransitDays
 
-  column Lane
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000046
-    summarizeBy: none
-    sourceColumn: Lane
+	column Lane
+		dataType: string
+		lineageTag: c58f1be5-3b9d-3793-d199-c26242893b97
+		summarizeBy: none
+		sourceColumn: Lane
 
-  partition DimRoute = m
-    mode: import
-    source =
-      let
-        Source = Csv.Document(File.Contents("data/routes.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-        Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-        Typed = Table.TransformColumnTypes(Promoted,{{"RouteID", type text}, {"Origin", type text}, {"Destination", type text}, {"DistanceKM", Int64.Type}, {"StandardTransitDays", Int64.Type}, {"Lane", type text}})
-      in
-        Typed
+	column RouteLabel = DimRoute[Origin] & " - " & DimRoute[Destination]
+		dataType: string
+		lineageTag: 36402439-b82f-fe34-5c8e-410c05e53969
+		summarizeBy: none
 
-  annotation PBI_ResultType = Table
+	partition DimRoute = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pDataFolder & "routes.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"RouteID", type text}, {"Origin", type text}, {"Destination", type text}, {"DistanceKM", Int64.Type}, {"StandardTransitDays", Int64.Type}, {"Lane", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

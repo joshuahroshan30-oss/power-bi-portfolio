@@ -1,0 +1,81 @@
+table _Measures
+	lineageTag: 61950d77-455f-1a70-eefb-dbe78cb10f72
+
+	measure 'Total Tickets' = COUNTROWS ( FactTickets )
+		formatString: #,0
+		lineageTag: 8930cae6-55fa-3c6d-d613-bbdedd113ab3
+
+	measure 'Resolved Tickets' = CALCULATE ( [Total Tickets], FactTickets[Status] = "Resolved" )
+		formatString: #,0
+		lineageTag: e54f814c-21d4-fa9e-cc1a-55c7d937bf68
+
+	measure 'SLA Met Tickets' = CALCULATE ( [Total Tickets], FactTickets[SLAMetFlag] = 1 )
+		formatString: #,0
+		lineageTag: 7a5051d3-f885-b4fe-e3de-266b8c6e093c
+
+	measure 'SLA Breached Tickets' = [Total Tickets] - [SLA Met Tickets]
+		formatString: #,0
+		lineageTag: 8b7ff086-8c72-baca-bdbf-b235edfa0a64
+
+	measure 'SLA Compliance %' = DIVIDE ( [SLA Met Tickets], [Total Tickets], 0 )
+		formatString: 0.0%
+		lineageTag: f6289eb3-c04d-c0cd-f793-9a950ba14fea
+
+	measure 'Avg Resolution Hours' = AVERAGE ( FactTickets[ResolutionHours] )
+		formatString: 0.00
+		lineageTag: 534390b2-ac5f-a02b-9314-eeff76f45e16
+
+	measure 'Escalated Tickets' = CALCULATE ( [Total Tickets], FactTickets[EscalatedFlag] = 1 )
+		formatString: #,0
+		lineageTag: 8eab4b2b-846c-e511-d7be-4fdc89459351
+
+	measure 'Escalation Rate %' = DIVIDE ( [Escalated Tickets], [Total Tickets], 0 )
+		formatString: 0.0%
+		lineageTag: 23f073f7-a3bd-976b-adea-d69d3e9aaf30
+
+	measure 'FCR Tickets' = CALCULATE ( [Total Tickets], FactTickets[FCRFlag] = 1 )
+		formatString: #,0
+		lineageTag: af750228-3512-0ba6-f30c-2b981a705496
+
+	measure 'First Contact Resolution %' = DIVIDE ( [FCR Tickets], [Total Tickets], 0 )
+		formatString: 0.0%
+		lineageTag: 6e582341-3020-120c-0f6f-8d529acb1fe6
+
+	measure 'Avg CSAT' = AVERAGE ( FactTickets[CSAT] )
+		formatString: 0.00
+		lineageTag: 7278cafe-0738-cf95-c5b6-a49de162dd25
+
+	measure 'CSAT Top Box % (4-5)' = DIVIDE ( CALCULATE ( [Total Tickets], FactTickets[CSATFlag] = 1 ), [Total Tickets], 0 )
+		formatString: 0.0%
+		lineageTag: 5b8d4bcc-98ad-1fb4-1c11-ef1d6d3faa0e
+
+	measure 'Avg CSAT When SLA Met' = CALCULATE ( [Avg CSAT], FactTickets[SLAMetFlag] = 1 )
+		formatString: 0.00
+		lineageTag: 7dcb99b4-1436-1e65-7874-35152f7448a8
+
+	measure 'Avg CSAT When SLA Missed' = CALCULATE ( [Avg CSAT], FactTickets[SLAMetFlag] = 0 )
+		formatString: 0.00
+		lineageTag: 677cb1de-3ff1-1a4f-4827-54b8ae8da230
+
+	measure 'Tickets per Active Day' = DIVIDE ( [Total Tickets], DISTINCTCOUNT ( FactTickets[CreatedDateOnly] ), 0 )
+		formatString: 0.00
+		lineageTag: 18d1ecb6-805f-6267-f0de-8408a5ef08a3
+
+	measure 'SLA Target %' = 0.90
+		formatString: 0.0%
+		lineageTag: 3bf81961-0adb-18c1-0132-ac3b7b7c7c72
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 15a9fd3f-15ce-35e4-1716-36d4402ffc82
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { 1 }
+
+	annotation PBI_Id = 71e6e643577c496c9bf0cedcfe165c82
+

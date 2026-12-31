@@ -1,58 +1,77 @@
 table DimDate
-  lineageTag: 11111111-0001-0001-0001-000000000001
-  dataCategory: Time
+	lineageTag: 62b89252-3e31-ede7-8efc-e02c5e114bb1
+	dataCategory: Time
 
-  column Date
-    dataType: dateTime
-    formatString: Long Date
-    lineageTag: 11111111-0001-0001-0001-000000000011
-    summarizeBy: none
-    sourceColumn: Date
-    isKey
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 99e61d1a-a609-09f3-003d-36c670b2a4e7
+		summarizeBy: none
+		sourceColumn: Date
 
-  column Year
-    dataType: int64
-    formatString: 0
-    lineageTag: 11111111-0001-0001-0001-000000000012
-    summarizeBy: none
-    sourceColumn: Year
+		annotation UnderlyingDateTimeDataType = Date
 
-  column Quarter
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000013
-    summarizeBy: none
-    sourceColumn: Quarter
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2145c6d4-97d6-86e5-2243-335d35940e41
+		summarizeBy: none
+		sourceColumn: Year
 
-  column MonthName
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000014
-    summarizeBy: none
-    sourceColumn: MonthName
-    sortByColumn: MonthNumber
+	column Quarter
+		dataType: string
+		lineageTag: f8f67155-696e-a26a-5b0e-efaa6174258d
+		summarizeBy: none
+		sourceColumn: Quarter
 
-  column MonthNumber
-    dataType: int64
-    isHidden
-    formatString: 0
-    lineageTag: 11111111-0001-0001-0001-000000000015
-    summarizeBy: none
-    sourceColumn: MonthNumber
+	column MonthName
+		dataType: string
+		lineageTag: 30747cb5-2b9c-99db-99a4-2541d41ea446
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
 
-  column WeekOfYear
-    dataType: int64
-    formatString: 0
-    lineageTag: 11111111-0001-0001-0001-000000000016
-    summarizeBy: none
-    sourceColumn: WeekOfYear
+	column MonthNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc4f33fc-52c3-8bf4-95f8-9a5a8467fec9
+		summarizeBy: none
+		sourceColumn: MonthNumber
 
-  partition DimDate = m
-    mode: import
-    source =
-      let
-        Source = Csv.Document(File.Contents("data/date_dimension.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-        Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-        Typed = Table.TransformColumnTypes(Promoted,{{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthName", type text}, {"MonthNumber", Int64.Type}, {"WeekOfYear", Int64.Type}})
-      in
-        Typed
+	column MonthYear
+		dataType: string
+		lineageTag: b3c536c6-3a1e-b579-1c6a-705f96792299
+		summarizeBy: none
+		sourceColumn: MonthYear
+		sortByColumn: MonthYearSort
 
-  annotation PBI_ResultType = Table
+	column MonthYearSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f4028cf8-7578-e5a2-bd45-b8983a5f9f56
+		summarizeBy: none
+		sourceColumn: MonthYearSort
+
+	column WeekOfYear
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f0acece4-9161-5922-51e1-3c3d946a6c49
+		summarizeBy: none
+		sourceColumn: WeekOfYear
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pDataFolder & "date_dimension.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthName", type text}, {"MonthNumber", Int64.Type}, {"MonthYear", type text}, {"MonthYearSort", Int64.Type}, {"WeekOfYear", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

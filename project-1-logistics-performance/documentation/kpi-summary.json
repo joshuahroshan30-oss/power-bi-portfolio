@@ -1,0 +1,166 @@
+{
+    "Project":  "Freight Forwarding Operations \u0026 Delivery Performance",
+    "TotalShipments":  120,
+    "OnTimeShipments":  100,
+    "DelayedShipments":  20,
+    "OnTimeDeliveryPct":  83.3,
+    "TotalFreightCostUSD":  223155,
+    "TotalLogisticsCostUSD":  245476,
+    "ExpectedCostUSD":  239806,
+    "CostVarianceUSD":  5670,
+    "CostVariancePct":  2.36,
+    "AvgTransitDays":  4.4,
+    "TotalWeightKG":  169780,
+    "MinShipmentDate":  "2025-07-02",
+    "MaxShipmentDate":  "2026-03-19",
+    "DimensionRows":  {
+                          "Carriers":  4,
+                          "Routes":  6,
+                          "Dates":  274,
+                          "Customers":  8
+                      },
+    "ByCarrier":  [
+                      {
+                          "Carrier":  "SkyLink Cargo",
+                          "Mode":  "Air",
+                          "Shipments":  31,
+                          "OnTimePct":  90.3,
+                          "LogisticsCostUSD":  73397,
+                          "CostVariancePct":  1.6,
+                          "AvgTransitDays":  4.1
+                      },
+                      {
+                          "Carrier":  "SwiftHaul Logistics",
+                          "Mode":  "Road",
+                          "Shipments":  34,
+                          "OnTimePct":  88.2,
+                          "LogisticsCostUSD":  52283,
+                          "CostVariancePct":  1.5,
+                          "AvgTransitDays":  4.29
+                      },
+                      {
+                          "Carrier":  "Oceanic Freight Lines",
+                          "Mode":  "Sea",
+                          "Shipments":  25,
+                          "OnTimePct":  80,
+                          "LogisticsCostUSD":  57983,
+                          "CostVariancePct":  3.4,
+                          "AvgTransitDays":  4.12
+                      },
+                      {
+                          "Carrier":  "TransGlobe Carriers",
+                          "Mode":  "Road",
+                          "Shipments":  30,
+                          "OnTimePct":  73.3,
+                          "LogisticsCostUSD":  61813,
+                          "CostVariancePct":  3,
+                          "AvgTransitDays":  5.07
+                      }
+                  ],
+    "ByMonth":  [
+                    {
+                        "Month":  "Jul 2025",
+                        "Shipments":  15,
+                        "OnTimePct":  100,
+                        "LogisticsCostUSD":  33243
+                    },
+                    {
+                        "Month":  "Aug 2025",
+                        "Shipments":  13,
+                        "OnTimePct":  76.9,
+                        "LogisticsCostUSD":  27162
+                    },
+                    {
+                        "Month":  "Sep 2025",
+                        "Shipments":  15,
+                        "OnTimePct":  80,
+                        "LogisticsCostUSD":  30331
+                    },
+                    {
+                        "Month":  "Oct 2025",
+                        "Shipments":  14,
+                        "OnTimePct":  92.9,
+                        "LogisticsCostUSD":  27502
+                    },
+                    {
+                        "Month":  "Nov 2025",
+                        "Shipments":  13,
+                        "OnTimePct":  69.2,
+                        "LogisticsCostUSD":  23152
+                    },
+                    {
+                        "Month":  "Dec 2025",
+                        "Shipments":  13,
+                        "OnTimePct":  100,
+                        "LogisticsCostUSD":  28039
+                    },
+                    {
+                        "Month":  "Jan 2026",
+                        "Shipments":  14,
+                        "OnTimePct":  85.7,
+                        "LogisticsCostUSD":  27643
+                    },
+                    {
+                        "Month":  "Feb 2026",
+                        "Shipments":  13,
+                        "OnTimePct":  76.9,
+                        "LogisticsCostUSD":  30972
+                    },
+                    {
+                        "Month":  "Mar 2026",
+                        "Shipments":  10,
+                        "OnTimePct":  60,
+                        "LogisticsCostUSD":  17432
+                    }
+                ],
+    "ByRoute":  [
+                    {
+                        "Route":  "Chennai - Delhi",
+                        "Lane":  "North",
+                        "Shipments":  20,
+                        "OnTimePct":  75,
+                        "LogisticsCostUSD":  38986,
+                        "CostVariancePct":  4.3
+                    },
+                    {
+                        "Route":  "Chennai - Mumbai",
+                        "Lane":  "West",
+                        "Shipments":  20,
+                        "OnTimePct":  75,
+                        "LogisticsCostUSD":  38636,
+                        "CostVariancePct":  3
+                    },
+                    {
+                        "Route":  "Chennai - Bengaluru",
+                        "Lane":  "South",
+                        "Shipments":  20,
+                        "OnTimePct":  85,
+                        "LogisticsCostUSD":  42766,
+                        "CostVariancePct":  1.8
+                    },
+                    {
+                        "Route":  "Mumbai - Dubai",
+                        "Lane":  "Export",
+                        "Shipments":  20,
+                        "OnTimePct":  85,
+                        "LogisticsCostUSD":  44635,
+                        "CostVariancePct":  2.7
+                    },
+                    {
+                        "Route":  "Chennai - Singapore",
+                        "Lane":  "Export",
+                        "Shipments":  20,
+                        "OnTimePct":  90,
+                        "LogisticsCostUSD":  41471,
+                        "CostVariancePct":  1.4
+                    },
+                    {
+                        "Route":  "Delhi - Chennai",
+                        "Lane":  "North",
+                        "Shipments":  20,
+                        "OnTimePct":  90,
+                        "LogisticsCostUSD":  38982,
+                        "CostVariancePct":  1.1
+                    }
+                ]
+}

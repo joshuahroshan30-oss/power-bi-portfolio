@@ -1,4 +1,4 @@
-SupplierID,SupplierName,Country,Category,LeadTimeDaysStd,ContactEmail
+﻿SupplierID,SupplierName,Country,Category,LeadTimeDaysStd,ContactEmail
 SUP01,Gulf Marine Supplies,UAE,Engine & Mechanical,20,orders@gulfmarine.ae
 SUP02,MedYacht Components,Italy,Electrical & Navigation,28,sales@medyacht.it
 SUP03,HarborFast Spares,UAE,Deck & Safety,18,procurement@harborfast.ae

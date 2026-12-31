@@ -1,0 +1,190 @@
+table FactPO
+	lineageTag: 7dbdeac6-6f93-9b99-4911-793327ecce85
+
+	column POID
+		dataType: string
+		isKey
+		lineageTag: 8f6b9018-87b9-cb12-7a60-727a814bf1f4
+		summarizeBy: none
+		sourceColumn: POID
+
+	column PODate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 52c746b6-c9be-1c4b-c44f-d0746dbc1502
+		summarizeBy: none
+		sourceColumn: PODate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ExpectedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 473f164b-2be5-9db3-5869-511b76b2cfb6
+		summarizeBy: none
+		sourceColumn: ExpectedDate
+
+		variation Variation
+			isDefault
+			relationship: 50d415b6-7270-4d7f-b352-3e04c31b6961
+			defaultHierarchy: LocalDateTable_6c94978a-576d-43f2-9055-9cfb6bf6ecf7.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReceivedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d7caf2b9-6b06-09a5-6496-eb4854181d97
+		summarizeBy: none
+		sourceColumn: ReceivedDate
+
+		variation Variation
+			isDefault
+			relationship: 561eea0e-9b09-4ae6-a20b-de7e354ab4d6
+			defaultHierarchy: LocalDateTable_7c29781f-4fe7-4c23-9be8-a7255ecd5972.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SupplierID
+		dataType: string
+		isHidden
+		lineageTag: c47586eb-f5d6-5190-a144-f2d0240a6fe9
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+	column PartID
+		dataType: string
+		isHidden
+		lineageTag: 3441e3cf-29b6-b0c1-eab3-f6c9087e6689
+		summarizeBy: none
+		sourceColumn: PartID
+
+	column YachtProject
+		dataType: string
+		lineageTag: 2b428ad4-9e51-8d78-7529-af736f64cb3b
+		summarizeBy: none
+		sourceColumn: YachtProject
+
+	column QtyOrdered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6dbfb1e2-7c03-b644-20f6-f011ce4c9d42
+		summarizeBy: sum
+		sourceColumn: QtyOrdered
+
+	column QtyReceived
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3938f705-ed12-d7ba-8415-4e9be8e59254
+		summarizeBy: sum
+		sourceColumn: QtyReceived
+
+	column UnitCostAED
+		dataType: double
+		formatString: #,0
+		lineageTag: 23ef3d41-7b73-d6ba-46bd-9e52e78324dc
+		summarizeBy: sum
+		sourceColumn: UnitCostAED
+
+	column FreightAED
+		dataType: double
+		formatString: #,0
+		lineageTag: 8c3764c5-ac76-cbcc-5d01-e032ff44dd1d
+		summarizeBy: sum
+		sourceColumn: FreightAED
+
+	column Status
+		dataType: string
+		lineageTag: 24dafb81-5938-e06b-c26e-797ddac8fea6
+		summarizeBy: none
+		sourceColumn: Status
+
+	column Currency
+		dataType: string
+		lineageTag: 4949cca5-1d83-daef-3a40-addefab3e661
+		summarizeBy: none
+		sourceColumn: Currency
+
+	column TotalPOValueAED
+		dataType: double
+		formatString: #,0
+		lineageTag: 0344b057-b1d1-ec43-9ac7-71f7e8049850
+		summarizeBy: sum
+		sourceColumn: TotalPOValueAED
+
+	column ActualLeadTimeDays
+		dataType: int64
+		formatString: 0.0
+		lineageTag: 75a34290-1f7e-ca81-0b3c-a1a2fa27f1e8
+		summarizeBy: sum
+		sourceColumn: ActualLeadTimeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedLeadTimeDays
+		dataType: int64
+		formatString: 0.0
+		lineageTag: 82e6b095-c744-5a6c-0ec4-2229ac20b107
+		summarizeBy: sum
+		sourceColumn: PlannedLeadTimeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceivedPOFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96386687-99dc-b130-cc8f-53d7dfa42eb9
+		summarizeBy: sum
+		sourceColumn: ReceivedPOFlag
+
+	column OnTimeFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65edb25b-9ccd-68fd-0a62-b5a782f8b76e
+		summarizeBy: sum
+		sourceColumn: OnTimeFlag
+
+	column ShortReceiptFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a156dc71-94c6-cd7b-ed8c-43d000d9d746
+		summarizeBy: sum
+		sourceColumn: ShortReceiptFlag
+
+	column POMonth
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 16e6cee0-ba4e-1a91-93c7-6388b7e5cb49
+		summarizeBy: none
+		sourceColumn: POMonth
+
+		variation Variation
+			isDefault
+			relationship: ccdf947a-a7a2-4626-83fa-3827ef7f7222
+			defaultHierarchy: LocalDateTable_9bf2b6b1-5102-4663-922e-30f723e3dd0d.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactPO = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pDataFolder & "purchase_orders.csv"), [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    NullEmptyRec = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"ReceivedDate"}),
+				    Typed = Table.TransformColumnTypes(NullEmptyRec, {{"POID", type text}, {"PODate", type date}, {"ExpectedDate", type date}, {"ReceivedDate", type date}, {"SupplierID", type text}, {"PartID", type text}, {"YachtProject", type text}, {"QtyOrdered", Int64.Type}, {"QtyReceived", Int64.Type}, {"UnitCostAED", type number}, {"FreightAED", type number}, {"Status", type text}, {"Currency", type text}}, "en-US"),
+				    AddTotalValue = Table.AddColumn(Typed, "TotalPOValueAED", each ([QtyOrdered] * [UnitCostAED]) + [FreightAED], type number),
+				    AddLeadTime = Table.AddColumn(AddTotalValue, "ActualLeadTimeDays", each if [ReceivedDate] = null then null else Duration.Days([ReceivedDate] - [PODate]), Int64.Type),
+				    AddPlannedLead = Table.AddColumn(AddLeadTime, "PlannedLeadTimeDays", each Duration.Days([ExpectedDate] - [PODate]), Int64.Type),
+				    AddReceivedPOFlag = Table.AddColumn(AddPlannedLead, "ReceivedPOFlag", each if [ReceivedDate] <> null then 1 else 0, Int64.Type),
+				    AddOnTime = Table.AddColumn(AddReceivedPOFlag, "OnTimeFlag", each if [ReceivedDate] <> null and [ReceivedDate] <= [ExpectedDate] then 1 else 0, Int64.Type),
+				    AddShort = Table.AddColumn(AddOnTime, "ShortReceiptFlag", each if [ReceivedDate] <> null and [QtyReceived] < [QtyOrdered] then 1 else 0, Int64.Type),
+				    AddMonth = Table.AddColumn(AddShort, "POMonth", each Date.StartOfMonth([PODate]), type date)
+				in
+				    AddMonth
+
+	annotation PBI_ResultType = Table
+

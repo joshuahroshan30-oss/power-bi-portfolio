@@ -1,45 +1,47 @@
 table DimCarrier
-  lineageTag: 11111111-0001-0001-0001-000000000003
+	lineageTag: 8b5d227e-752b-1652-4d7c-cc7975835522
 
-  column CarrierID
-    dataType: string
-    isKey
-    lineageTag: 11111111-0001-0001-0001-000000000031
-    summarizeBy: none
-    sourceColumn: CarrierID
+	column CarrierID
+		dataType: string
+		isKey
+		lineageTag: ade1e33a-a166-a963-525f-9b0800ba2794
+		summarizeBy: none
+		sourceColumn: CarrierID
 
-  column CarrierName
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000032
-    summarizeBy: none
-    sourceColumn: CarrierName
+	column CarrierName
+		dataType: string
+		lineageTag: 1a170e6c-e99f-fd23-761c-09dca452c53f
+		summarizeBy: none
+		sourceColumn: CarrierName
 
-  column Mode
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000033
-    summarizeBy: none
-    sourceColumn: Mode
+	column Mode
+		dataType: string
+		lineageTag: 872c9d56-3a55-ccb4-d6be-35d1048c7b9c
+		summarizeBy: none
+		sourceColumn: Mode
 
-  column ContractRatePerKG_USD
-    dataType: double
-    lineageTag: 11111111-0001-0001-0001-000000000034
-    summarizeBy: none
-    sourceColumn: ContractRatePerKG_USD
+	column ContractRatePerKG_USD
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: 577e797f-ef09-8cc1-9aae-9c8a1b0d411a
+		summarizeBy: none
+		sourceColumn: ContractRatePerKG_USD
 
-  column Region
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000035
-    summarizeBy: none
-    sourceColumn: Region
+	column Region
+		dataType: string
+		lineageTag: f13a5835-a1eb-9f66-1da7-bacaa2f29f38
+		summarizeBy: none
+		sourceColumn: Region
 
-  partition DimCarrier = m
-    mode: import
-    source =
-      let
-        Source = Csv.Document(File.Contents("data/carriers.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-        Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-        Typed = Table.TransformColumnTypes(Promoted,{{"CarrierID", type text}, {"CarrierName", type text}, {"Mode", type text}, {"ContractRatePerKG_USD", type number}, {"Region", type text}})
-      in
-        Typed
+	partition DimCarrier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pDataFolder & "carriers.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CarrierID", type text}, {"CarrierName", type text}, {"Mode", type text}, {"ContractRatePerKG_USD", type number}, {"Region", type text}}, "en-US")
+				in
+				    Typed
 
-  annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Table
+

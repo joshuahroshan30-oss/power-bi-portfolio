@@ -1,61 +1,61 @@
-TicketID,CreatedDate,ResolvedDate,AgentID,Channel,Product,IssueCategory,Priority,Status,ResolutionHours,CSAT,Escalated,FirstContactResolution
-TCK0001,2026-01-02 08:15,2026-01-02 09:05,A01,Phone,Ring Video Doorbell,Setup & Installation,Medium,Resolved,0.83,5,No,Yes
-TCK0002,2026-01-02 09:40,2026-01-02 11:10,A02,Chat,Ring Indoor Cam,Connectivity/Wi-Fi,High,Resolved,1.50,4,No,Yes
-TCK0003,2026-01-02 10:25,2026-01-03 09:00,A03,Phone,Ring Battery Doorbell Plus,Subscription/Billing,Medium,Resolved,22.58,3,Yes,No
-TCK0004,2026-01-03 08:05,2026-01-03 08:45,A01,Email,Ring Stick Up Cam,Account/Login,Low,Resolved,0.67,5,No,Yes
-TCK0005,2026-01-03 11:30,2026-01-03 13:50,A04,Phone,Ring Video Doorbell,Device Offline,High,Resolved,2.33,4,No,No
-TCK0006,2026-01-04 09:10,2026-01-04 09:55,A02,Chat,Ring Floodlight Cam,Motion Alerts,Medium,Resolved,0.75,5,No,Yes
-TCK0007,2026-01-04 14:20,2026-01-05 10:30,A05,Phone,Ring Alarm Kit,Setup & Installation,High,Resolved,20.17,4,Yes,No
-TCK0008,2026-01-05 07:55,2026-01-05 08:30,A03,Phone,Ring Video Doorbell,Connectivity/Wi-Fi,Medium,Resolved,0.58,5,No,Yes
-TCK0009,2026-01-05 12:10,2026-01-05 14:45,A01,Chat,Ring Indoor Cam,Video Quality,Low,Resolved,2.58,4,No,Yes
-TCK0010,2026-01-06 10:00,2026-01-06 11:20,A04,Phone,Ring Battery Doorbell Plus,Battery/Power,Medium,Resolved,1.33,4,No,Yes
-TCK0011,2026-01-06 16:45,2026-01-07 09:15,A02,Email,Ring Protect Plan,Subscription/Billing,Medium,Resolved,16.50,3,No,No
-TCK0012,2026-01-07 09:05,2026-01-07 10:00,A05,Phone,Ring Stick Up Cam,Connectivity/Wi-Fi,High,Resolved,0.92,5,No,Yes
-TCK0013,2026-01-07 13:30,2026-01-07 15:10,A03,Chat,Ring Video Doorbell,Motion Alerts,Low,Resolved,1.67,4,No,Yes
-TCK0014,2026-01-08 08:20,2026-01-08 09:40,A01,Phone,Ring Floodlight Cam,Device Offline,High,Resolved,1.33,4,No,Yes
-TCK0015,2026-01-08 11:55,2026-01-08 16:30,A04,Phone,Ring Alarm Kit,Sensor/Accessory Issue,High,Resolved,4.58,2,Yes,No
-TCK0016,2026-01-09 10:10,2026-01-09 10:50,A02,Chat,Ring Video Doorbell,Setup & Installation,Medium,Resolved,0.67,5,No,Yes
-TCK0017,2026-01-09 15:00,2026-01-10 12:00,A05,Email,Ring Protect Plan,Subscription/Billing,Low,Resolved,21.00,3,No,No
-TCK0018,2026-01-10 09:35,2026-01-10 10:25,A03,Phone,Ring Indoor Cam,Account/Login,Medium,Resolved,0.83,5,No,Yes
-TCK0019,2026-01-10 13:45,2026-01-10 15:55,A01,Phone,Ring Battery Doorbell Plus,Connectivity/Wi-Fi,High,Resolved,2.17,4,No,No
-TCK0020,2026-01-11 08:50,2026-01-11 09:30,A04,Chat,Ring Video Doorbell,App Setup,Low,Resolved,0.67,5,No,Yes
-TCK0021,2026-01-12 09:15,2026-01-12 10:40,A02,Phone,Ring Stick Up Cam,Device Offline,High,Resolved,1.42,4,No,Yes
-TCK0022,2026-01-12 14:05,2026-01-13 09:30,A05,Phone,Ring Floodlight Cam,Video Quality,Medium,Resolved,19.42,3,Yes,No
-TCK0023,2026-01-13 08:30,2026-01-13 09:10,A03,Chat,Ring Video Doorbell,Setup & Installation,Medium,Resolved,0.67,5,No,Yes
-TCK0024,2026-01-13 11:20,2026-01-13 12:05,A01,Phone,Ring Alarm Kit,Sensor/Accessory Issue,High,Resolved,0.75,4,No,Yes
-TCK0025,2026-01-14 10:45,2026-01-14 13:15,A04,Phone,Ring Indoor Cam,Connectivity/Wi-Fi,High,Resolved,2.50,3,No,No
-TCK0026,2026-01-14 16:10,2026-01-15 09:00,A02,Email,Ring Protect Plan,Subscription/Billing,Medium,Resolved,16.83,4,No,No
-TCK0027,2026-01-15 09:00,2026-01-15 09:45,A05,Phone,Ring Video Doorbell,Motion Alerts,Low,Resolved,0.75,5,No,Yes
-TCK0028,2026-01-15 12:35,2026-01-15 14:20,A03,Chat,Ring Battery Doorbell Plus,Battery/Power,Medium,Resolved,1.75,4,No,Yes
-TCK0029,2026-01-16 08:40,2026-01-16 10:10,A01,Phone,Ring Stick Up Cam,Setup & Installation,Medium,Resolved,1.50,5,No,Yes
-TCK0030,2026-01-16 15:25,2026-01-17 11:00,A04,Phone,Ring Floodlight Cam,Device Offline,High,Resolved,19.58,2,Yes,No
-TCK0031,2026-01-17 09:20,2026-01-17 10:05,A02,Chat,Ring Video Doorbell,Account/Login,Low,Resolved,0.75,5,No,Yes
-TCK0032,2026-01-17 13:10,2026-01-17 14:00,A05,Phone,Ring Indoor Cam,App Setup,Medium,Resolved,0.83,4,No,Yes
-TCK0033,2026-01-18 10:30,2026-01-18 12:45,A03,Phone,Ring Alarm Kit,Setup & Installation,High,Resolved,2.25,4,No,No
-TCK0034,2026-01-19 08:15,2026-01-19 08:55,A01,Phone,Ring Video Doorbell,Connectivity/Wi-Fi,Medium,Resolved,0.67,5,No,Yes
-TCK0035,2026-01-19 11:50,2026-01-19 13:30,A04,Chat,Ring Battery Doorbell Plus,Video Quality,Low,Resolved,1.67,4,No,Yes
-TCK0036,2026-01-20 09:05,2026-01-20 10:35,A02,Phone,Ring Protect Plan,Subscription/Billing,Medium,Resolved,1.50,4,No,Yes
-TCK0037,2026-01-20 14:40,2026-01-21 09:20,A05,Email,Ring Stick Up Cam,Device Offline,High,Resolved,18.67,3,Yes,No
-TCK0038,2026-01-21 08:55,2026-01-21 09:35,A03,Phone,Ring Video Doorbell,Setup & Installation,Medium,Resolved,0.67,5,No,Yes
-TCK0039,2026-01-21 12:15,2026-01-21 13:05,A01,Chat,Ring Floodlight Cam,Motion Alerts,Medium,Resolved,0.83,4,No,Yes
-TCK0040,2026-01-22 10:00,2026-01-22 11:45,A04,Phone,Ring Indoor Cam,Connectivity/Wi-Fi,High,Resolved,1.75,4,No,No
-TCK0041,2026-01-22 15:30,2026-01-23 10:00,A02,Phone,Ring Alarm Kit,Sensor/Accessory Issue,Critical,Resolved,18.50,2,Yes,No
-TCK0042,2026-01-23 09:10,2026-01-23 09:50,A05,Chat,Ring Video Doorbell,App Setup,Low,Resolved,0.67,5,No,Yes
-TCK0043,2026-01-23 13:25,2026-01-23 15:00,A03,Phone,Ring Battery Doorbell Plus,Battery/Power,Medium,Resolved,1.58,4,No,Yes
-TCK0044,2026-01-24 08:35,2026-01-24 09:20,A01,Phone,Ring Stick Up Cam,Connectivity/Wi-Fi,High,Resolved,0.75,5,No,Yes
-TCK0045,2026-01-24 11:45,2026-01-24 13:10,A04,Chat,Ring Protect Plan,Subscription/Billing,Low,Resolved,1.42,4,No,Yes
-TCK0046,2026-01-25 10:20,2026-01-25 12:40,A02,Phone,Ring Floodlight Cam,Video Quality,Medium,Resolved,2.33,3,No,No
-TCK0047,2026-01-26 09:00,2026-01-26 09:40,A05,Phone,Ring Video Doorbell,Setup & Installation,Medium,Resolved,0.67,5,No,Yes
-TCK0048,2026-01-26 14:15,2026-01-27 09:45,A03,Email,Ring Alarm Kit,Device Offline,High,Resolved,19.50,3,Yes,No
-TCK0049,2026-01-27 08:50,2026-01-27 09:35,A01,Chat,Ring Indoor Cam,Motion Alerts,Low,Resolved,0.75,5,No,Yes
-TCK0050,2026-01-27 12:30,2026-01-27 13:55,A04,Phone,Ring Video Doorbell,Connectivity/Wi-Fi,High,Resolved,1.42,4,No,Yes
-TCK0051,2026-01-28 09:15,2026-01-28 10:00,A02,Phone,Ring Battery Doorbell Plus,Setup & Installation,Medium,Resolved,0.75,5,No,Yes
-TCK0052,2026-01-28 16:00,2026-01-29 10:30,A05,Phone,Ring Stick Up Cam,Account/Login,Medium,Resolved,18.50,3,No,No
-TCK0053,2026-01-29 08:25,2026-01-29 09:10,A03,Chat,Ring Video Doorbell,App Setup,Low,Resolved,0.75,5,No,Yes
-TCK0054,2026-01-29 11:40,2026-01-29 13:50,A01,Phone,Ring Floodlight Cam,Connectivity/Wi-Fi,High,Resolved,2.17,4,No,No
-TCK0055,2026-01-30 10:05,2026-01-30 10:55,A04,Phone,Ring Protect Plan,Subscription/Billing,Medium,Resolved,0.83,4,No,Yes
-TCK0056,2026-01-30 13:20,2026-01-30 15:30,A02,Chat,Ring Indoor Cam,Video Quality,Low,Resolved,2.17,4,No,Yes
-TCK0057,2026-01-31 09:30,2026-01-31 10:15,A05,Phone,Ring Video Doorbell,Motion Alerts,Medium,Resolved,0.75,5,No,Yes
-TCK0058,2026-02-01 08:45,2026-02-01 09:35,A03,Phone,Ring Alarm Kit,Setup & Installation,High,Resolved,0.83,4,No,Yes
-TCK0059,2026-02-02 10:10,2026-02-02 12:20,A01,Phone,Ring Battery Doorbell Plus,Device Offline,High,Resolved,2.17,4,No,No
-TCK0060,2026-02-02 14:50,2026-02-03 09:30,A04,Email,Ring Stick Up Cam,Connectivity/Wi-Fi,Medium,Resolved,18.67,3,Yes,No
+"TicketID","CreatedDate","ResolvedDate","AgentID","Channel","Product","IssueCategory","Priority","Status","ResolutionHours","CSAT","Escalated","FirstContactResolution"
+"TCK0001","2026-10-05 08:17","2026-10-05 09:22","A01","Phone","Ring Stick Up Cam","Device Offline","High","Resolved","1.08","5","No","No"
+"TCK0002","2026-10-05 20:17","2026-10-05 21:24","A03","Chat","Ring Indoor Cam","Device Offline","High","Resolved","1.12","5","No","No"
+"TCK0003","2026-10-06 08:23","2026-10-06 12:38","A04","Phone","Ring Stick Up Cam","Battery/Power","Low","Resolved","4.25","3","No","No"
+"TCK0004","2026-10-06 19:45","2026-10-06 21:38","A01","Phone","Ring Stick Up Cam","Device Offline","High","Resolved","1.88","4","No","Yes"
+"TCK0005","2026-10-07 10:44","2026-10-07 14:52","A02","Phone","Ring Indoor Cam","Video Quality","Medium","Resolved","4.13","4","No","No"
+"TCK0006","2026-10-07 18:31","2026-10-08 00:03","A03","Chat","Ring Indoor Cam","Video Quality","Medium","Resolved","5.53","5","No","Yes"
+"TCK0007","2026-10-08 09:16","2026-10-08 14:18","A01","Phone","Ring Video Doorbell","Account/Login","Medium","Resolved","5.03","5","No","Yes"
+"TCK0008","2026-10-08 18:47","2026-10-08 19:34","A02","Phone","Ring Indoor Cam","Setup & Installation","High","Resolved","0.78","5","No","Yes"
+"TCK0009","2026-10-09 12:28","2026-10-09 22:11","A04","Phone","Ring Protect Plan","Subscription/Billing","Low","Resolved","9.72","4","No","Yes"
+"TCK0010","2026-10-09 18:31","2026-10-10 11:03","A03","Chat","Ring Battery Doorbell Plus","Connectivity/Wi-Fi","Low","Resolved","16.53","5","No","Yes"
+"TCK0011","2026-10-10 10:43","2026-10-10 11:39","A03","Chat","Ring Battery Doorbell Plus","Battery/Power","Medium","Resolved","0.93","5","No","No"
+"TCK0012","2026-10-10 18:18","2026-10-11 01:36","A03","Chat","Ring Stick Up Cam","Connectivity/Wi-Fi","Low","Resolved","7.30","5","No","Yes"
+"TCK0013","2026-10-11 13:25","2026-10-11 16:43","A01","Phone","Ring Video Doorbell","Connectivity/Wi-Fi","High","Resolved","3.30","5","No","Yes"
+"TCK0014","2026-10-12 08:50","2026-10-12 15:28","A03","Chat","Ring Video Doorbell","Motion Alerts","Medium","Resolved","6.63","4","No","Yes"
+"TCK0015","2026-10-12 11:48","2026-10-12 18:26","A05","Chat","Ring Floodlight Cam","Device Offline","High","Resolved","6.63","3","Yes","No"
+"TCK0016","2026-10-13 08:04","2026-10-13 12:51","A01","Phone","Ring Video Doorbell","Motion Alerts","Medium","Resolved","4.78","4","Yes","No"
+"TCK0017","2026-10-13 12:24","2026-10-14 01:36","A05","Phone","Ring Video Doorbell","Video Quality","Low","Resolved","13.20","4","Yes","No"
+"TCK0018","2026-10-14 08:21","2026-10-14 17:32","A04","Phone","Ring Video Doorbell","Account/Login","Low","Resolved","9.18","5","No","Yes"
+"TCK0019","2026-10-14 16:38","2026-10-14 21:46","A03","Chat","Ring Indoor Cam","App Setup","Medium","Resolved","5.13","5","No","Yes"
+"TCK0020","2026-10-15 08:17","2026-10-15 10:48","A02","Phone","Ring Video Doorbell","Connectivity/Wi-Fi","Medium","Resolved","2.52","4","No","Yes"
+"TCK0021","2026-10-15 15:56","2026-10-15 22:42","A04","Phone","Ring Indoor Cam","Device Offline","Medium","Resolved","6.77","4","No","Yes"
+"TCK0022","2026-10-16 08:06","2026-10-17 03:36","A01","Phone","Ring Protect Plan","Subscription/Billing","Medium","Resolved","19.50","3","Yes","No"
+"TCK0023","2026-10-16 15:56","2026-10-16 20:20","A05","Phone","Ring Alarm Kit","Sensor/Accessory Issue","Medium","Resolved","4.40","3","Yes","No"
+"TCK0024","2026-10-17 08:56","2026-10-17 16:57","A03","Chat","Ring Alarm Kit","Sensor/Accessory Issue","High","Resolved","8.02","3","No","No"
+"TCK0025","2026-10-17 19:16","2026-10-17 22:51","A01","Phone","Ring Indoor Cam","App Setup","Medium","Resolved","3.58","4","No","Yes"
+"TCK0026","2026-10-18 08:12","2026-10-18 21:11","A03","Chat","Ring Indoor Cam","Video Quality","Low","Resolved","12.98","4","No","Yes"
+"TCK0027","2026-10-18 20:07","2026-10-18 23:24","A04","Phone","Ring Floodlight Cam","Setup & Installation","High","Resolved","3.28","4","No","Yes"
+"TCK0028","2026-10-19 08:44","2026-10-19 13:39","A01","Phone","Ring Video Doorbell","Motion Alerts","Medium","Resolved","4.92","5","No","Yes"
+"TCK0029","2026-10-19 19:27","2026-10-19 22:46","A02","Phone","Ring Protect Plan","Subscription/Billing","High","Resolved","3.32","5","No","Yes"
+"TCK0030","2026-10-20 08:29","2026-10-21 09:03","A04","Phone","Ring Stick Up Cam","Connectivity/Wi-Fi","Medium","Resolved","24.57","4","Yes","No"
+"TCK0031","2026-10-20 20:07","2026-10-21 00:33","A01","Phone","Ring Protect Plan","Subscription/Billing","Medium","Resolved","4.43","5","No","No"
+"TCK0032","2026-10-21 08:18","2026-10-21 14:07","A03","Chat","Ring Protect Plan","Account/Login","Critical","Resolved","5.82","3","Yes","No"
+"TCK0033","2026-10-21 19:44","2026-10-22 07:13","A04","Phone","Ring Floodlight Cam","Setup & Installation","High","Resolved","11.48","2","No","Yes"
+"TCK0034","2026-10-22 08:45","2026-10-22 10:19","A01","Phone","Ring Protect Plan","Subscription/Billing","High","Resolved","1.57","4","No","No"
+"TCK0035","2026-10-22 18:27","2026-10-22 19:36","A02","Phone","Ring Protect Plan","Subscription/Billing","High","Resolved","1.15","5","No","No"
+"TCK0036","2026-10-23 08:05","2026-10-23 08:50","A04","Phone","Ring Floodlight Cam","Device Offline","Critical","Resolved","0.75","4","No","No"
+"TCK0037","2026-10-23 18:14","2026-10-23 20:02","A01","Phone","Ring Video Doorbell","Connectivity/Wi-Fi","High","Resolved","1.80","4","No","No"
+"TCK0038","2026-10-24 09:56","2026-10-24 12:49","A02","Phone","Ring Stick Up Cam","Connectivity/Wi-Fi","High","Resolved","2.88","5","No","Yes"
+"TCK0039","2026-10-25 08:28","2026-10-25 09:20","A04","Phone","Ring Video Doorbell","Setup & Installation","High","Resolved","0.87","5","No","No"
+"TCK0040","2026-10-25 12:49","2026-10-26 16:00","A01","Phone","Ring Stick Up Cam","Device Offline","Low","Resolved","27.18","5","Yes","No"
+"TCK0041","2026-10-25 18:32","2026-10-25 22:24","A02","Phone","Ring Video Doorbell","App Setup","Low","Resolved","3.87","4","No","Yes"
+"TCK0042","2026-10-26 11:42","2026-10-26 16:06","A04","Phone","Ring Video Doorbell","Setup & Installation","Medium","Resolved","4.40","3","Yes","No"
+"TCK0043","2026-10-26 18:23","2026-10-26 22:19","A01","Email","Ring Battery Doorbell Plus","Connectivity/Wi-Fi","Medium","Resolved","3.93","4","No","Yes"
+"TCK0044","2026-10-27 14:30","2026-10-28 08:52","A02","Phone","Ring Protect Plan","Subscription/Billing","Low","Resolved","18.37","3","Yes","No"
+"TCK0045","2026-10-28 08:07","2026-10-28 09:05","A03","Chat","Ring Stick Up Cam","Connectivity/Wi-Fi","Medium","Resolved","0.97","5","No","Yes"
+"TCK0046","2026-10-28 13:26","2026-10-28 18:23","A01","Phone","Ring Indoor Cam","Setup & Installation","Medium","Resolved","4.95","5","No","Yes"
+"TCK0047","2026-10-29 08:21","2026-10-29 12:00","A02","Phone","Ring Video Doorbell","Setup & Installation","High","Resolved","3.65","5","No","No"
+"TCK0048","2026-10-29 13:49","2026-10-29 18:08","A03","Chat","Ring Stick Up Cam","Connectivity/Wi-Fi","Medium","Resolved","4.32","5","No","No"
+"TCK0049","2026-10-30 08:40","2026-10-30 21:05","A01","Phone","Ring Stick Up Cam","Connectivity/Wi-Fi","High","Resolved","12.42","1","No","Yes"
+"TCK0050","2026-10-30 14:37","2026-10-30 18:18","A02","Email","Ring Battery Doorbell Plus","Battery/Power","Medium","Resolved","3.68","5","No","No"
+"TCK0051","2026-10-31 08:18","2026-10-31 09:54","A04","Phone","Ring Protect Plan","Account/Login","Medium","Resolved","1.60","4","No","Yes"
+"TCK0052","2026-10-31 15:34","2026-10-31 20:13","A03","Chat","Ring Floodlight Cam","Setup & Installation","Medium","Resolved","4.65","5","No","Yes"
+"TCK0053","2026-11-01 08:11","2026-11-01 11:51","A02","Email","Ring Floodlight Cam","Motion Alerts","High","Resolved","3.67","4","No","Yes"
+"TCK0054","2026-11-01 14:47","2026-11-01 23:00","A03","Chat","Ring Floodlight Cam","Motion Alerts","Low","Resolved","8.22","5","No","Yes"
+"TCK0055","2026-11-02 08:24","2026-11-02 12:50","A03","Chat","Ring Video Doorbell","App Setup","Medium","Resolved","4.43","3","No","Yes"
+"TCK0056","2026-11-02 19:06","2026-11-02 21:05","A02","Phone","Ring Video Doorbell","Motion Alerts","Low","Resolved","1.98","5","No","Yes"
+"TCK0057","2026-11-03 08:44","2026-11-03 10:12","A04","Email","Ring Indoor Cam","Setup & Installation","Medium","Resolved","1.47","5","No","Yes"
+"TCK0058","2026-11-03 19:59","2026-11-03 21:06","A01","Phone","Ring Indoor Cam","Video Quality","High","Resolved","1.12","5","No","No"
+"TCK0059","2026-11-04 08:31","2026-11-04 18:16","A02","Phone","Ring Floodlight Cam","Device Offline","High","Resolved","9.75","3","No","No"
+"TCK0060","2026-11-04 18:00","2026-11-05 07:12","A04","Phone","Ring Floodlight Cam","Setup & Installation","Low","Resolved","13.20","5","Yes","No"

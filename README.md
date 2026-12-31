@@ -1,93 +1,165 @@
-# Power BI Portfolio — R. Joshuah Roshan
+﻿# R. Joshuah Roshan - Power BI & Data Analytics Portfolio
 
-**Data Analyst / Power BI Developer** | Chennai, India  
-📧 joshuahroshan3027@gmail.com | 📞 +91 7010815119 | LinkedIn / Naukri: search **Joshuah Roshan R**
+![Validate portfolio](https://github.com/joshuahroshan30-oss/power-bi-portfolio/actions/workflows/validate.yml/badge.svg?branch=main)
 
-Results-driven Data Analyst with 4+ years of experience in the technology industry, including 4 years specializing in Power BI. I build end-to-end reporting solutions: SQL extraction, Power Query ETL, star-schema data modeling, DAX measures, and executive-ready dashboards that drive decisions.
+I am a data analyst based in Perambur, Chennai, with **4+ years of experience in the technology industry, including 4 years specializing in Power BI**. I use Power BI Desktop, DAX, Power Query (M) and SQL to turn operational data into reports that answer specific business questions.
+
+This repository holds three end-to-end Power BI projects. Each one has the saved Power BI Desktop file (`.pbix`), the Power BI Project source (`.pbip` with PBIR report and TMDL semantic model), the CSV files, the Power Query and DAX, a SQL validation script, and a plain-English write-up with the numbers worked through. All three datasets are **simulated** - no employer, client or customer data is included. The [data note](#about-the-data) below explains the context for each one.
 
 ---
 
-## What this portfolio demonstrates
+## The three projects
 
-| Skill | Where to see it |
+| | |
 |---|---|
-| **Power BI Desktop / Service-ready design** | All 3 projects (Project 1 includes `.pbip` Power BI Project files, theme, report pages) |
-| **Power Query (M) ETL** | `power-query/*.pq` — appends, merges, conditional columns, type enforcement, data-quality flags |
-| **Data modeling (star schema)** | [`relationships.tmdl`](./project-1-logistics-performance/FreightForwarding.SemanticModel/definition/relationships.tmdl) + semantic model TMDL tables |
-| **DAX (KPIs, time intelligence, % share, rankings)** | `dax/measures.dax` — CALCULATE, DIVIDE, SUMX, DATEADD, YTD, dynamic titles |
-| **DAX measures library** | [`_Measures.tmdl`](./project-1-logistics-performance/FreightForwarding.SemanticModel/definition/tables/_Measures.tmdl) — 13 KPI measures in PBIP/TMDL format |
-| **SQL Server (extraction/validation)** | `sql/*.sql` — joins, CTEs, aggregations, data-quality checks |
-| **Excel / MIS reporting** | KPI definitions + CSV sources structured for Excel pivot/MIS workflows |
-| **Domain analytics** | Logistics & freight forwarding, marine procurement/supply chain, customer support operations |
+| [![Freight forwarding overview](project-1-logistics-performance/documentation/dashboard-preview.png)](project-1-logistics-performance/README.md) | [![Yacht procurement overview](project-2-yacht-procurement/documentation/dashboard-preview.png)](project-2-yacht-procurement/README.md) |
+| **[Project 1 - Freight Forwarding Operations & Delivery Performance](project-1-logistics-performance/README.md)**<br>Are we delivering on time, and where is the cost variance coming from?<br>Jul 2025 - Mar 2026 | **[Project 2 - Yacht Procurement & Supply Chain Analytics](project-2-yacht-procurement/README.md)**<br>How much have we committed, are suppliers on time, and which parts are running out?<br>Jan 2022 - Jul 2023 |
+| [![Ring support overview](project-3-ring-support-analytics/documentation/dashboard-preview.png)](project-3-ring-support-analytics/README.md) | **What all three have in common**<br>Real `.pbix` saved from Power BI Desktop, `.pbip` source, simulated CSVs, KPI tables recomputed by script, and a validation test that runs in CI. |
+| **[Project 3 - Amazon Ring Customer Support Operations Analytics](project-3-ring-support-analytics/README.md)**<br>Are we meeting SLA, where are tickets escalating, and is CSAT holding up?<br>Oct - Nov 2026 | Support operations only - no sales or revenue metrics. |
 
-> **Note on data:** These are portfolio case studies built with **simulated business data** that mirrors the real-world reporting scenarios from my resume projects. No confidential employer data is included.
+### At a glance
 
----
-
-## Projects
-
-### 1) Freight Forwarding Operations & Delivery Performance Analytics
-**Domain:** Logistics / Freight Forwarding (B2B) | **Company context:** Lavinstar Logistics Pvt. Ltd.  
-**Stack:** Power BI, Power Query, DAX, SQL Server, Excel, ERP extract (CSV)
-
-**Business problem:** Operations and management lacked a single view of shipment delivery performance, cost variance, and delay exceptions across carriers/routes.
-
-**What I built:**
-- Star-schema model (Shipments fact + Customer/Carrier/Route/Date dimensions)
-- ETL in Power Query: cleaned ERP extracts, standardized dates/status, merged rate cards, created cost-variance and SLA flags
-- DAX KPIs: On-Time Delivery %, Total Shipments, Freight Cost, Cost Variance %, Avg Transit Days, Delayed Shipments
-- Interactive dashboard: executive KPI cards, monthly trend, carrier performance, route cost variance, drill-through-ready detail
-
-📁 [Open project](./project-1-logistics-performance/)  
-![Logistics Dashboard](./project-1-logistics-performance/documentation/dashboard-preview.png)
+| Project | Period | Grain / size | Headline results | Main files |
+|---|---|---|---|---|
+| **1. Freight Forwarding Operations & Delivery Performance** | 2 Jul 2025 - 19 Mar 2026 | 120 shipments, 4 carriers, 6 trade lanes, 8 customers, 274 dates | **83.3%** on-time (100 of 120) vs 90% target; logistics cost **$245,476** vs **$239,806** benchmark (**+$5,670**, 2.36%) | [README](project-1-logistics-performance/README.md) - [case study](project-1-logistics-performance/documentation/case-study.md) - [`.pbix`](project-1-logistics-performance/FreightForwarding.pbix) |
+| **2. Yacht Procurement & Supply Chain Analytics** | PO dates 4 Jan 2022 - 26 Jul 2023 (2 open POs due Aug 2023) | 36 POs (34 received, 2 open), 6 suppliers, 14 stocked parts, 608 dates | Spend **AED 6,425,890**; **73.5%** on-time (25 of 34 received) vs 90% target; **3** short receipts (8.8%); inventory value **AED 1,058,600** with **1** stock-out | [README](project-2-yacht-procurement/README.md) - [case study](project-2-yacht-procurement/documentation/case-study.md) - [`.pbix`](project-2-yacht-procurement/YachtProcurement.pbix) |
+| **3. Amazon Ring Customer Support Operations Analytics** | 5 Oct - 4 Nov 2026 | 60 resolved tickets, 5 agents, 7 products, 10 issue categories, 3 channels, 61 dates | **85.0%** SLA compliance (51 of 60) vs 90% target; **53.3%** FCR; average CSAT **4.23 / 5**; **18.3%** escalation rate | [README](project-3-ring-support-analytics/README.md) - [case study](project-3-ring-support-analytics/documentation/case-study.md) - [`.pbix`](project-3-ring-support-analytics/RingSupportAnalytics.pbix) |
 
 ---
 
-### 2) Yacht Export & Import Procurement and Supply Chain Analytics
-**Domain:** Yacht Export & Import / Marine Supply Chain | **Company context:** Cigisped Middle East LLC  
-**Stack:** Power BI, Power Query, DAX, SQL Server, Excel, ERP extract (CSV)
+## What I can show with these projects (ATS keywords)
 
-**Business problem:** Procurement and management needed visibility into spend, supplier lead times, inventory risk, and import/export shipment status for yacht spares and marine equipment.
+The keywords below are not a list I copied in - each one maps to something you can open and check in the repository.
 
-**What I built:**
-- Star-schema model (Purchase Orders fact + Supplier/Part/Date dimensions + Inventory snapshot)
-- ETL: normalized supplier/part master data, calculated lead-time days, flagged late POs and stock-out risk
-- DAX KPIs: Total Spend (AED), On-Time PO %, Avg Lead Time, Stock-Out Risk Items, Inventory Value, Spend by Category
-- Dashboard: spend trends, supplier scorecard, inventory risk table, PO status tracking
-
-📁 [Open project](./project-2-yacht-procurement/)  
-![Procurement Dashboard](./project-2-yacht-procurement/documentation/dashboard-preview.png)
-
----
-
-### 3) Amazon Ring Customer Support Operations Analytics
-**Domain:** Smart Home Security / Consumer Electronics | **Company context:** Sutherland Global Services (Amazon Ring process)  
-**Stack:** Power BI, Power Query, DAX, Excel, CRM/ticket export (CSV)
-
-**Business problem:** Support leads needed to monitor ticket volume, SLA/TAT compliance, escalation rate, and issue drivers for Ring device support.
-
-**What I built:**
-- Star-schema model (Support Tickets fact + Date/Agent/Issue/Channel dimensions)
-- ETL: cleaned ticket exports, standardized priorities/categories, computed resolution hours and SLA breach flags
-- DAX KPIs: Tickets, SLA Compliance %, Avg Resolution Hours, Escalation Rate, CSAT %, FCR %
-- Dashboard: daily volume trend, issue-category breakdown, SLA by priority, agent queue view
-
-📁 [Open project](./project-3-ring-support-analytics/)  
-![Support Dashboard](./project-3-ring-support-analytics/documentation/dashboard-preview.png)
+| Skill / keyword | Where it shows up |
+|---|---|
+| **Power BI Desktop** | Three `.pbix` files saved from Power BI Desktop (65% zoom, 1920x1080 screenshots taken from the saved files) |
+| **Power BI Project (PBIP), PBIR, TMDL** | Each project has a `.pbip` with `*.Report` (PBIR `visual.json` pages) and `*.SemanticModel` (TMDL tables, measures, relationships) |
+| **DAX measures** | 17 measures in Project 1, 20 in Project 2, 16 in Project 3; `DIVIDE`, `SUMX`, `RELATED`, `CALCULATE`, `AVERAGEX`, `DISTINCTCOUNT`, `COUNTROWS`; all in `dax/measures.dax` and `_Measures.tmdl` |
+| **Power Query (M) / Power Query Editor** | Custom columns for cost, transit days, lead time, SLA target, SLA met, FCR, escalation and top-box CSAT flags; `power-query/*.pq` |
+| **Data Modeling / star schema** | Fact tables joined to dimension tables (Date, Carrier, Customer, Route, Supplier, Part, Agent); marked date tables with sort-by-column keys; hidden keys and helper flags |
+| **KPI reporting and dashboard design** | Three pages per report - overview, driver/scorecard, and detail - with KPI cards, trend charts, donut shares, tables and slicers |
+| **Logistics and supply chain analytics** | On-time delivery (OTD), average transit days, average delay days, freight cost vs contract benchmark, cost per kg, cost variance by carrier and lane, customer delivery summary |
+| **Procurement and supplier analytics** | Purchase order spend, on-time PO %, short receipt %, supplier scorecard, actual vs planned lead time, supplier lead-time variance, inbound freight by supplier |
+| **Inventory analysis** | Stock on hand vs reorder point, stock-out parts, below-reorder-parts count, inventory value by category and risk status |
+| **Customer support analytics** | SLA compliance by priority, average resolution hours, first contact resolution (FCR), escalation rate, CSAT average, CSAT top box %, CSAT when SLA met vs missed, agent scorecard, issue-category view |
+| **SQL (SQL Server)** | `sql/*.sql` - extraction, KPI summary, ranking and data-quality queries kept as a reference layer; the Power BI files read the CSVs directly |
+| **Validation and CI** | `tools/Measure-KPIs.ps1` recomputes every KPI from the CSVs; `tools/Test-Portfolio.ps1` checks schemas, relationships, KPI math, PBIP/TMDL/PBIR and docs; GitHub Actions runs it on every push |
+| **Stakeholder communication / documentation** | Root and per-project READMEs, case studies with decisions and limitations, plain-English findings and recommendations |
 
 ---
 
-## How to use
+## How the numbers are checked
 
-1. **View quickly:** open the `dashboard-preview.png` and `documentation/` in each project.
-2. **Review the logic:** read `sql/`, `power-query/`, and `dax/` for the real implementation.
-3. **Open in Power BI Desktop (recommended):** install [Power BI Desktop](https://powerbi.microsoft.com/desktop/), then open the `.pbip` file (Project 1) to inspect the model, measures, and report.
-4. **Reproduce from raw data:** load CSVs from `data/` into Power BI / Excel and apply the included M/DAX/SQL scripts.
+Every KPI in the READMEs, case studies and `kpi-summary.json` files comes from the CSVs in each project's `data/` folder.
 
-> **Note on CSV paths in Power BI:** The `.pbip` / TMDL partitions reference CSVs via relative `data/*.csv` paths. If Power BI Desktop prompts for file access on first open, point each source to the matching file in `project-1-logistics-performance/data/` (or set a `ProjectFolderPath` parameter to that folder).
+```powershell
+# Recompute the KPIs from the CSVs and compare with the committed kpi-summary.json files
+powershell -ExecutionPolicy Bypass -File .\tools\Measure-KPIs.ps1 -Check
 
-## Tools & skills
-Power BI Desktop • Power Query (M) • DAX • SQL Server • Excel (Pivot/MIS) • Data Modeling (Star Schema) • ETL • Data Validation • KPI Design • Dashboard UX
+# Run the full repository check (CSV schemas, referential integrity, KPI math, PBIP/TMDL/PBIR, docs)
+powershell -ExecutionPolicy Bypass -File .\tools\Test-Portfolio.ps1
+```
+
+- [`tools/Measure-KPIs.ps1`](tools/Measure-KPIs.ps1) rebuilds `documentation/kpi-summary.json` for all three projects. `-Check` does not write anything; it exits with code 1 if any committed summary is out of date.
+- [`tools/Test-Portfolio.ps1`](tools/Test-Portfolio.ps1) is the wider test. It checks:
+  - CSV headers, row counts, unique keys, foreign keys and date ranges against each role period;
+  - business rules such as `ServiceType = Carrier.Mode`, expected date formulas, fuel surcharge = 10% of freight, short receipts only on received POs, and "Escalated = Yes never has FCR = Yes";
+  - KPI math recomputed independently and compared with `kpi-summary.json`;
+  - the `.pbix` files are real ZIP archives with a `DataModel`, the PBIP report pages each contain 15 visuals with no `filterConfig`, the TMDL has the expected measure counts (17, 20 and 16) and relationships, and `pDataFolder` points at the project's `data/` folder;
+  - the committed docs contain the headline values, are ASCII, have no broken local links, and do not bring back stale files such as `dashboard.html`.
+- [`.github/workflows/validate.yml`](.github/workflows/validate.yml) runs the same test on `windows-latest` for every push and pull request, and on demand.
+
+The badge at the top of this README is the status of that workflow.
 
 ---
-*Built by R. Joshuah Roshan — open to Data Analyst / Power BI Developer opportunities.*
+
+## Opening the Power BI files
+
+### Just want to look at a report?
+
+Open the `.pbix` file in Power BI Desktop:
+
+- Project 1: [`project-1-logistics-performance/FreightForwarding.pbix`](project-1-logistics-performance/FreightForwarding.pbix)
+- Project 2: [`project-2-yacht-procurement/YachtProcurement.pbix`](project-2-yacht-procurement/YachtProcurement.pbix)
+- Project 3: [`project-3-ring-support-analytics/RingSupportAnalytics.pbix`](project-3-ring-support-analytics/RingSupportAnalytics.pbix)
+
+Each `.pbix` was saved from Power BI Desktop with its data already loaded. It opens with cached data, so the pages, cards and charts render without any folder setup. All screenshots in this repository were taken from these saved files.
+
+### Want to inspect or change the model?
+
+Open the `.pbip` file (for example [`FreightForwarding.pbip`](project-1-logistics-performance/FreightForwarding.pbip)) in Power BI Desktop. The report reads the CSVs through a text parameter called **`pDataFolder`**. In the committed files it points at the folder on my machine, for example:
+
+```
+C:/Users/Administrator/OneDrive/Documents/Default Project/portfolio/project-1-logistics-performance/data/
+```
+
+Before refreshing on your machine, point `pDataFolder` at your own copy of the project's `data/` folder - either in **Transform data -> Manage Parameters**, or by editing `expression pDataFolder` in `*.SemanticModel/definition/expressions.tmdl` while Desktop is closed - then use **Home -> Refresh**. Keep the trailing slash. Each project README has the step-by-step version and the row counts to expect after refresh.
+
+Power BI Desktop adds `LocalDateTable_*`, `DateTableTemplate_*` and `cultures/en-US.tmdl` when it saves a PBIP. Those come from Desktop's automatic date/time setting and are not part of the business star schema. The hand-built relationships (for example `FactShipments[ShipmentDate] -> DimDate[Date]`) are the ones the report uses.
+
+---
+
+## About the data
+
+All three datasets are **simulated** and were generated for this portfolio. They are shaped like real extracts from the roles on my resume, but no records come from an employer, client or customer system, and the names, emails and figures are invented.
+
+| Project | Scenario it is modelled on | My role and dates |
+|---|---|---|
+| 1. Freight forwarding | B2B shipment delivery, carrier and trade lane performance, freight cost variance | Data Analyst / Power BI Developer, Lavinstar Logistics Pvt. Ltd. - Jul 2025 to Apr 2026 |
+| 2. Yacht procurement | Yacht export/import procurement, marine spares suppliers, stock and reorder risk | Data Analyst / Power BI Developer, Cigisped Middle East LLC, Dubai - Jan 2020 to Jul 2023 |
+| 3. Ring customer support | Inbound support tickets for Ring video doorbells, cameras and Protect Plan; SLA, FCR, escalation and CSAT | Customer Support (Amazon Ring process), Sutherland Global Services - Aug 2026 to Present |
+
+Project 3 is support operations analytics only. It deliberately contains no sales, revenue or customer-account data. Each project's report period fits inside the dates of the relevant role.
+
+---
+
+## Repository layout
+
+```
+power-bi-portfolio/
+|-- README.md                         (this file)
+|-- LICENSE
+|-- .gitignore                        (ignores Power BI local cache and editor files)
+|-- .github/workflows/validate.yml    (CI: runs tools/Test-Portfolio.ps1 on windows-latest)
+|-- assets/                           (report theme JSON)
+|-- tools/
+|   |-- Measure-KPIs.ps1              (recomputes kpi-summary.json from the CSVs; -Check mode)
+|   |-- Test-Portfolio.ps1            (repository checks used locally and in CI)
+|   |-- Generate-Data.ps1             (generates the simulated CSVs)
+|   |-- Build-Models.ps1              (writes the TMDL/PBIP model source)
+|   `-- Build-Reports.ps1             (writes the PBIR report pages)
+|-- project-1-logistics-performance/
+|   |-- README.md, FreightForwarding.pbix, FreightForwarding.pbip
+|   |-- FreightForwarding.Report/     (PBIR pages: Overview, CarrierLanes, CostAnalysis)
+|   |-- FreightForwarding.SemanticModel/ (TMDL model, 17 measures)
+|   |-- data/                         (shipments, carriers, routes, customers, date_dimension)
+|   |-- power-query/, dax/, sql/
+|   `-- documentation/                (case-study.md, kpi-summary.json, 3 screenshots)
+|-- project-2-yacht-procurement/
+|   |-- README.md, YachtProcurement.pbix, YachtProcurement.pbip
+|   |-- YachtProcurement.Report/      (PBIR pages: Overview, SupplierScorecard, InventoryRisk)
+|   |-- YachtProcurement.SemanticModel/ (TMDL model, 20 measures)
+|   |-- data/                         (purchase_orders, suppliers, parts_inventory, date_dimension)
+|   |-- power-query/, dax/, sql/
+|   `-- documentation/                (case-study.md, kpi-summary.json, 3 screenshots)
+`-- project-3-ring-support-analytics/
+    |-- README.md, RingSupportAnalytics.pbix, RingSupportAnalytics.pbip
+    |-- RingSupportAnalytics.Report/  (PBIR pages: Overview, IssueDrivers, AgentPerformance)
+    |-- RingSupportAnalytics.SemanticModel/ (TMDL model, 16 measures)
+    |-- data/                         (support_tickets, agents, date_dimension)
+    |-- power-query/, dax/, sql/
+    `-- documentation/                (case-study.md, kpi-summary.json, 3 screenshots)
+```
+
+Local Power BI caches (`**/.pbi/`), `Thumbs.db` and editor temp files are ignored, so the repository contains only the source, the saved reports and the documentation.
+
+---
+
+## Contact
+
+- **Email:** joshuahroshan3027@gmail.com
+- **Location:** Perambur, Chennai, Tamil Nadu, India
+- **GitHub:** [github.com/joshuahroshan30-oss](https://github.com/joshuahroshan30-oss)
+
+If you are reviewing one of the projects for a role, the README for each project starts with the headline results and then explains how I built the model and where the numbers come from.

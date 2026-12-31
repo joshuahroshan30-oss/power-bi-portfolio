@@ -1,0 +1,176 @@
+table FactTickets
+	lineageTag: d5e31524-9c09-8bc6-1505-73dcf76dbc83
+
+	column TicketID
+		dataType: string
+		isKey
+		lineageTag: 31e32855-6c18-45e9-58f3-ad4d5ee1e1f1
+		summarizeBy: none
+		sourceColumn: TicketID
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: b8e4d4de-549e-c3a8-8c86-bb7150f6a2cb
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		variation Variation
+			isDefault
+			relationship: 24c1a828-110d-4ee0-aad4-981e3e0f2246
+			defaultHierarchy: LocalDateTable_44fde615-b4ca-4ede-81d4-ffbf5e6a95bc.'Date Hierarchy'
+
+	column ResolvedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: b5c51e31-ba3a-7b58-80d9-785c03699a21
+		summarizeBy: none
+		sourceColumn: ResolvedDate
+
+		variation Variation
+			isDefault
+			relationship: 98ca7474-21ff-4f31-b571-b1b0d9989187
+			defaultHierarchy: LocalDateTable_384fc939-7f59-4e07-a83e-5cdc8757f5f1.'Date Hierarchy'
+
+	column AgentID
+		dataType: string
+		isHidden
+		lineageTag: 975da388-f652-f43d-0f9c-1c945a6c850f
+		summarizeBy: none
+		sourceColumn: AgentID
+
+	column Channel
+		dataType: string
+		lineageTag: e2a09167-0962-6d86-8d73-dbd35c201b18
+		summarizeBy: none
+		sourceColumn: Channel
+
+	column Product
+		dataType: string
+		lineageTag: e93ec740-9930-d8bc-48eb-ec9d7e348cab
+		summarizeBy: none
+		sourceColumn: Product
+
+	column IssueCategory
+		dataType: string
+		lineageTag: 6bedf78a-7be7-0ac9-0f97-cde8e6f0f0bc
+		summarizeBy: none
+		sourceColumn: IssueCategory
+
+	column Priority
+		dataType: string
+		lineageTag: e2c12c1f-5a5c-d2f1-dfe6-74d9e595f83d
+		summarizeBy: none
+		sourceColumn: Priority
+
+	column Status
+		dataType: string
+		lineageTag: 1aff2ecf-d75b-a03b-050d-004f65d705d1
+		summarizeBy: none
+		sourceColumn: Status
+
+	column ResolutionHours
+		dataType: double
+		formatString: 0.00
+		lineageTag: 64366ae7-f496-e35a-c829-ed18bc858aab
+		summarizeBy: sum
+		sourceColumn: ResolutionHours
+
+	column CSAT
+		dataType: int64
+		formatString: 0
+		lineageTag: 125c3439-f670-d233-f54e-59170d76c07a
+		summarizeBy: sum
+		sourceColumn: CSAT
+
+	column Escalated
+		dataType: string
+		lineageTag: a92c3d61-27c5-3909-db43-8de6a9959c66
+		summarizeBy: none
+		sourceColumn: Escalated
+
+	column FirstContactResolution
+		dataType: string
+		lineageTag: ccc635cf-85de-0300-e119-73ed8d2ea25b
+		summarizeBy: none
+		sourceColumn: FirstContactResolution
+
+	column CreatedDateOnly
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 4ffd277d-ba42-c179-9011-48700d177809
+		summarizeBy: none
+		sourceColumn: CreatedDateOnly
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CreatedHour
+		dataType: int64
+		formatString: 0
+		lineageTag: 14d27224-e093-18dd-7166-d2c99db8e8ef
+		summarizeBy: sum
+		sourceColumn: CreatedHour
+
+		annotation SummarizationSetBy = Automatic
+
+	column CSATFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1672d1a7-d6b8-c085-e5d9-0103025ea904
+		summarizeBy: sum
+		sourceColumn: CSATFlag
+
+	column EscalatedFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 022bb2be-a955-6e13-8829-9610ebd25582
+		summarizeBy: sum
+		sourceColumn: EscalatedFlag
+
+	column FCRFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bb1caa0c-b884-2222-14ce-77d605116bbc
+		summarizeBy: sum
+		sourceColumn: FCRFlag
+
+	column SLATargetHours
+		dataType: int64
+		formatString: 0
+		lineageTag: b8eb2d19-2eb4-281c-c58b-8aca2afbd63d
+		summarizeBy: sum
+		sourceColumn: SLATargetHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLAMetFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1446dce7-c940-e744-7b2f-58eb5a332108
+		summarizeBy: sum
+		sourceColumn: SLAMetFlag
+
+	partition FactTickets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pDataFolder & "support_tickets.csv"), [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"TicketID", type text}, {"CreatedDate", type datetime}, {"ResolvedDate", type datetime}, {"AgentID", type text}, {"Channel", type text}, {"Product", type text}, {"IssueCategory", type text}, {"Priority", type text}, {"Status", type text}, {"ResolutionHours", type number}, {"CSAT", Int64.Type}, {"Escalated", type text}, {"FirstContactResolution", type text}}, "en-US"),
+				    AddCreatedDateOnly = Table.AddColumn(Typed, "CreatedDateOnly", each Date.From([CreatedDate]), type date),
+				    AddCreatedHour = Table.AddColumn(AddCreatedDateOnly, "CreatedHour", each Time.Hour(Time.From([CreatedDate])), Int64.Type),
+				    AddCSATFlag = Table.AddColumn(AddCreatedHour, "CSATFlag", each if [CSAT] >= 4 then 1 else 0, Int64.Type),
+				    AddEscFlag = Table.AddColumn(AddCSATFlag, "EscalatedFlag", each if [Escalated] = "Yes" then 1 else 0, Int64.Type),
+				    AddFCRFlag = Table.AddColumn(AddEscFlag, "FCRFlag", each if [FirstContactResolution] = "Yes" then 1 else 0, Int64.Type),
+				    AddSLATargetHours = Table.AddColumn(AddFCRFlag, "SLATargetHours", each if [Priority] = "Critical" or [Priority] = "High" then 4 else if [Priority] = "Medium" then 8 else 24, Int64.Type),
+				    AddSLAMetFlag = Table.AddColumn(AddSLATargetHours, "SLAMetFlag", each if [ResolutionHours] <= [SLATargetHours] then 1 else 0, Int64.Type)
+				in
+				    AddSLAMetFlag
+
+	annotation PBI_ResultType = Table
+

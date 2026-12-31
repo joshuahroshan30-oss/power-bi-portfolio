@@ -1,13 +1,11 @@
-# OS / editor
+﻿# OS / editor
 Thumbs.db
 .DS_Store
 *.tmp
 ~$*
 
-# Power BI local cache
-**/.pbi/localSettings.json
-**/.pbi/cache.abf
-**/.pbi/unappliedChanges.json
+# Power BI local cache and editor state (never commit these)
+**/.pbi/
 
 # Python
 __pycache__/

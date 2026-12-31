@@ -1,17 +1,31 @@
-relationships
+relationship 8946f58d-b923-7925-b9ca-3cb7d6ddd074
+	fromColumn: FactShipments.ShipmentDate
+	toColumn: DimDate.Date
 
-  relationship 11111111-aaaa-0001-0001-000000000001
-    fromColumn: FactShipments.ShipmentDate
-    toColumn: DimDate.Date
+relationship 1cb1e09d-3bc1-2f8b-90b9-18ec104c0670
+	fromColumn: FactShipments.CustomerID
+	toColumn: DimCustomer.CustomerID
 
-  relationship 11111111-aaaa-0001-0001-000000000002
-    fromColumn: FactShipments.CustomerID
-    toColumn: DimCustomer.CustomerID
+relationship 56785adb-d4e9-d4c4-8db7-74d9578fa52c
+	fromColumn: FactShipments.CarrierID
+	toColumn: DimCarrier.CarrierID
 
-  relationship 11111111-aaaa-0001-0001-000000000003
-    fromColumn: FactShipments.CarrierID
-    toColumn: DimCarrier.CarrierID
+relationship c0904b01-762c-34c8-b1bd-b3cb94dd0614
+	fromColumn: FactShipments.RouteID
+	toColumn: DimRoute.RouteID
 
-  relationship 11111111-aaaa-0001-0001-000000000004
-    fromColumn: FactShipments.RouteID
-    toColumn: DimRoute.RouteID
+relationship 71a962c3-cbdc-4d95-9153-bab1bd0ed9f8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactShipments.DeliveryDate
+	toColumn: LocalDateTable_746443db-f242-42f3-9189-1ce946777e44.Date
+
+relationship 7ed2f7f8-f6e1-48d1-a53b-7f68fc43cdb4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactShipments.ExpectedDeliveryDate
+	toColumn: LocalDateTable_c553dc1f-d0c2-47b1-82ce-16f80717e6c3.Date
+
+relationship 6bb9a41c-abc2-4a22-b928-be5911cbbf11
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactShipments.ShipmentMonth
+	toColumn: LocalDateTable_4cfe5870-63d4-4e37-9d7a-779c9d67f66a.Date
+

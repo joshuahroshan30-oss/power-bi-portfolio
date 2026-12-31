@@ -1,10 +1,7 @@
--- DAX Measures: Freight Forwarding Operations & Delivery Performance Analytics
--- Model: FactShipments (import) + DimDate, DimCustomer, DimCarrier, DimRoute
--- Author: R. Joshuah Roshan
+-- DAX Measures: Freight Forwarding Operations & Delivery Performance
+-- Identical to FreightForwarding.SemanticModel/definition/tables/_Measures.tmdl
+-- Benchmark: Expected Cost = WeightKG * ContractRatePerKG_USD * 1.10 (freight + 10% fuel benchmark)
 
--- =========================
--- Base measures
--- =========================
 Total Shipments =
 COUNTROWS ( FactShipments )
 
@@ -26,50 +23,10 @@ SUM ( FactShipments[FuelSurchargeUSD] )
 Total Logistics Cost (USD) =
 SUM ( FactShipments[TotalCostUSD] )
 
-Avg Transit Days =
-AVERAGEX ( FactShipments, FactShipments[TransitDays] )
-
-Avg Delay Days (Delayed Only) =
-CALCULATE ( AVERAGEX ( FactShipments, FactShipments[DelayDays] ), FactShipments[DelayDays] > 0 )
-
-Total Weight (KG) =
-SUM ( FactShipments[WeightKG] )
-
-Cost per KG (USD) =
-DIVIDE ( [Total Logistics Cost (USD)], [Total Weight (KG)], 0 )
-
--- =========================
--- Time intelligence (requires marked Date table: DimDate[Date])
--- =========================
-Shipments MTD =
-TOTALMTD ( [Total Shipments], DimDate[Date] )
-
-Shipments YTD =
-TOTALYTD ( [Total Shipments], DimDate[Date] )
-
-Logistics Cost YTD =
-TOTALYTD ( [Total Logistics Cost (USD)], DimDate[Date] )
-
-On-Time % LY =
-CALCULATE ( [On-Time Delivery %], DATEADD ( DimDate[Date], -1, YEAR ) )
-
-On-Time % YoY Change (pp) =
-[On-Time Delivery %] - [On-Time % LY]
-
-Shipments LM =
-CALCULATE ( [Total Shipments], DATEADD ( DimDate[Date], -1, MONTH ) )
-
-MoM Shipments Growth % =
-DIVIDE ( [Total Shipments] - [Shipments LM], [Shipments LM], 0 )
-
--- =========================
--- Cost variance (actual vs expected benchmark by route standard)
--- =========================
 Expected Cost (USD) =
 SUMX (
     FactShipments,
-    RELATED ( DimCarrier[ContractRatePerKG_USD] ) * FactShipments[WeightKG]
-        + (FactShipments[FreightCostUSD] * 0.10) -- expected fuel = 10% benchmark
+    FactShipments[WeightKG] * RELATED ( DimCarrier[ContractRatePerKG_USD] ) * 1.10
 )
 
 Cost Variance (USD) =
@@ -78,22 +35,23 @@ Cost Variance (USD) =
 Cost Variance % =
 DIVIDE ( [Cost Variance (USD)], [Expected Cost (USD)], 0 )
 
--- =========================
--- Service / operations
--- =========================
-SLA Breach Shipments =
-CALCULATE ( [Total Shipments], FactShipments[DelayDays] > 0 )
+Avg Transit Days =
+AVERAGE ( FactShipments[TransitDays] )
 
-SLA Compliance % =
-[On-Time Delivery %]
+Avg Delay Days (Delayed Only) =
+CALCULATE ( AVERAGE ( FactShipments[DelayDays] ), FactShipments[OnTimeFlag] = 0 )
+
+Total Weight (KG) =
+SUM ( FactShipments[WeightKG] )
+
+Cost per KG (USD) =
+DIVIDE ( [Total Logistics Cost (USD)], [Total Weight (KG)], 0 )
 
 Avg Cost per Shipment (USD) =
 DIVIDE ( [Total Logistics Cost (USD)], [Total Shipments], 0 )
 
--- =========================
--- Dynamic title
--- =========================
-Report Title =
-"Freight Forwarding Performance — "
-    & SELECTEDVALUE ( DimDate[Year], "All Years" )
-    & IF ( ISFILTERED ( DimCarrier[CarrierName] ), " | " & SELECTEDVALUE ( DimCarrier[CarrierName] ), "" )
+OTD Target % =
+0.90
+
+Cost per KG Target =
+DIVIDE ( [Expected Cost (USD)], [Total Weight (KG)], 0 )
