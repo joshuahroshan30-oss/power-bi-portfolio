@@ -97,7 +97,7 @@ $kpi1 = [ordered]@{
     TotalWeightKG = ($en1 | Measure-Object Weight -Sum).Sum
     MinShipmentDate = ($s | Measure-Object ShipmentDate -Minimum).Minimum
     MaxShipmentDate = ($s | Measure-Object ShipmentDate -Maximum).Maximum
-    DimensionRows = @{ Carriers = $carr.Count; Customers = $cust.Count; Routes = $routes.Count; Dates = $dd.Count }
+    DimensionRows = [ordered]@{ Carriers = $carr.Count; Routes = $routes.Count; Dates = $dd.Count; Customers = $cust.Count }
     ByCarrier = $byCarrier1
     ByMonth = $byMonth1
     ByRoute = $byRoute1
