@@ -1,4 +1,4 @@
--- Amazon Ring Customer Support Operations Analytics
+﻿-- Amazon Ring Customer Support Operations Analytics
 -- SQL Server extraction / validation script (CRM ticketing export)
 -- Author: R. Joshuah Roshan
 

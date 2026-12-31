@@ -1,0 +1,46 @@
+table DimAgent
+	lineageTag: 83740812-b2dc-ee62-c2af-08262114cd16
+
+	column AgentID
+		dataType: string
+		isKey
+		lineageTag: 59f01363-bce4-749b-23eb-b9c2a133cf86
+		summarizeBy: none
+		sourceColumn: AgentID
+
+	column AgentName
+		dataType: string
+		lineageTag: cbc3a786-9c85-926b-f542-6337aa376740
+		summarizeBy: none
+		sourceColumn: AgentName
+
+	column Team
+		dataType: string
+		lineageTag: e624ac48-c760-5be9-4541-3b50b34959d6
+		summarizeBy: none
+		sourceColumn: Team
+
+	column Shift
+		dataType: string
+		lineageTag: 76bd0c2f-f0a1-fad7-daba-57ff3427fdfe
+		summarizeBy: none
+		sourceColumn: Shift
+
+	column Location
+		dataType: string
+		lineageTag: cf200bc4-0386-01d5-9310-d7125afac3bd
+		summarizeBy: none
+		sourceColumn: Location
+
+	partition DimAgent = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pDataFolder & "agents.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"AgentID", type text}, {"AgentName", type text}, {"Team", type text}, {"Shift", type text}, {"Location", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

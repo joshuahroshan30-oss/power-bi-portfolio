@@ -1,34 +1,50 @@
 -- DAX Measures: Amazon Ring Customer Support Operations Analytics
+-- Identical to RingSupportAnalytics.SemanticModel/definition/tables/_Measures.tmdl
 
-Total Tickets = COUNTROWS ( FactTickets )
+Total Tickets =
+COUNTROWS ( FactTickets )
 
-Resolved Tickets = CALCULATE ( [Total Tickets], FactTickets[Status] = "Resolved" )
+Resolved Tickets =
+CALCULATE ( [Total Tickets], FactTickets[Status] = "Resolved" )
 
-SLA Met Tickets = CALCULATE ( [Total Tickets], FactTickets[SLAMetFlag] = 1 )
-SLA Compliance % = DIVIDE ( [SLA Met Tickets], [Total Tickets], 0 )
+SLA Met Tickets =
+CALCULATE ( [Total Tickets], FactTickets[SLAMetFlag] = 1 )
 
-Avg Resolution Hours = AVERAGE ( FactTickets[ResolutionHours] )
+SLA Breached Tickets =
+[Total Tickets] - [SLA Met Tickets]
 
-Escalated Tickets = CALCULATE ( [Total Tickets], FactTickets[EscalatedFlag] = 1 )
-Escalation Rate % = DIVIDE ( [Escalated Tickets], [Total Tickets], 0 )
+SLA Compliance % =
+DIVIDE ( [SLA Met Tickets], [Total Tickets], 0 )
 
-FCR Tickets = CALCULATE ( [Total Tickets], FactTickets[FCRFlag] = 1 )
-First Contact Resolution % = DIVIDE ( [FCR Tickets], [Total Tickets], 0 )
+Avg Resolution Hours =
+AVERAGE ( FactTickets[ResolutionHours] )
 
-Avg CSAT = AVERAGE ( FactTickets[CSAT] )
-CSAT Top Box % (4-5) = DIVIDE ( CALCULATE ( [Total Tickets], FactTickets[CSATFlag] = 1 ), [Total Tickets], 0 )
+Escalated Tickets =
+CALCULATE ( [Total Tickets], FactTickets[EscalatedFlag] = 1 )
 
-Tickets per Day = DIVIDE ( [Total Tickets], DISTINCTCOUNT ( FactTickets[CreatedDateOnly] ), 0 )
+Escalation Rate % =
+DIVIDE ( [Escalated Tickets], [Total Tickets], 0 )
 
-Tickets YTD = TOTALYTD ( [Total Tickets], DimDate[Date] )
+FCR Tickets =
+CALCULATE ( [Total Tickets], FactTickets[FCRFlag] = 1 )
 
-Tickets vs Last Week % =
-DIVIDE (
-    [Total Tickets] - CALCULATE ( [Total Tickets], DATEADD ( DimDate[Date], -7, DAY ) ),
-    CALCULATE ( [Total Tickets], DATEADD ( DimDate[Date], -7, DAY ) ),
-    0
-)
+First Contact Resolution % =
+DIVIDE ( [FCR Tickets], [Total Tickets], 0 )
 
-Report Subtitle =
-"Amazon Ring Customer Support — "
-    & SELECTEDVALUE ( DimDate[MonthName], "All Months" )
+Avg CSAT =
+AVERAGE ( FactTickets[CSAT] )
+
+CSAT Top Box % (4-5) =
+DIVIDE ( CALCULATE ( [Total Tickets], FactTickets[CSATFlag] = 1 ), [Total Tickets], 0 )
+
+Avg CSAT When SLA Met =
+CALCULATE ( [Avg CSAT], FactTickets[SLAMetFlag] = 1 )
+
+Avg CSAT When SLA Missed =
+CALCULATE ( [Avg CSAT], FactTickets[SLAMetFlag] = 0 )
+
+Tickets per Active Day =
+DIVIDE ( [Total Tickets], DISTINCTCOUNT ( FactTickets[CreatedDateOnly] ), 0 )
+
+SLA Target % =
+0.90

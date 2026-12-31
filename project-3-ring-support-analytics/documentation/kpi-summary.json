@@ -1,0 +1,358 @@
+{
+    "Project":  "Amazon Ring Customer Support Operations Analytics",
+    "TotalTickets":  60,
+    "SLAMetTickets":  51,
+    "SLABreachedTickets":  9,
+    "SLACompliancePct":  85,
+    "AvgResolutionHours":  6.16,
+    "EscalatedTickets":  11,
+    "EscalationRatePct":  18.3,
+    "FirstContactResolutionPct":  53.3,
+    "AvgCSAT":  4.23,
+    "CSATTopBoxPct":  80,
+    "AvgCSATWhenSLAMet":  4.45,
+    "AvgCSATWhenSLAMissed":  3,
+    "MinTicketDate":  "2026-10-05",
+    "MaxTicketDate":  "2026-11-04",
+    "Agents":  5,
+    "ByPriority":  [
+                       {
+                           "Priority":  "Critical",
+                           "Tickets":  2,
+                           "SLACompliancePct":  50,
+                           "AvgResolutionHours":  3.28,
+                           "AvgCSAT":  3.5
+                       },
+                       {
+                           "Priority":  "High",
+                           "Tickets":  20,
+                           "SLACompliancePct":  75,
+                           "AvgResolutionHours":  3.99,
+                           "AvgCSAT":  4.1
+                       },
+                       {
+                           "Priority":  "Medium",
+                           "Tickets":  25,
+                           "SLACompliancePct":  92,
+                           "AvgResolutionHours":  5.49,
+                           "AvgCSAT":  4.32
+                       },
+                       {
+                           "Priority":  "Low",
+                           "Tickets":  13,
+                           "SLACompliancePct":  92.3,
+                           "AvgResolutionHours":  11.23,
+                           "AvgCSAT":  4.38
+                       }
+                   ],
+    "ByCategory":  [
+                       {
+                           "Category":  "Connectivity/Wi-Fi",
+                           "Tickets":  11,
+                           "SharePct":  18.3,
+                           "SLACompliancePct":  81.8,
+                           "FCRPct":  72.7,
+                           "EscalationPct":  9.1,
+                           "AvgResolutionHours":  7.32,
+                           "AvgCSAT":  4.27
+                       },
+                       {
+                           "Category":  "Setup \u0026 Installation",
+                           "Tickets":  10,
+                           "SharePct":  16.7,
+                           "SLACompliancePct":  90,
+                           "FCRPct":  60,
+                           "EscalationPct":  20,
+                           "AvgResolutionHours":  4.87,
+                           "AvgCSAT":  4.4
+                       },
+                       {
+                           "Category":  "Device Offline",
+                           "Tickets":  8,
+                           "SharePct":  13.3,
+                           "SLACompliancePct":  62.5,
+                           "FCRPct":  25,
+                           "EscalationPct":  25,
+                           "AvgResolutionHours":  6.9,
+                           "AvgCSAT":  4.12
+                       },
+                       {
+                           "Category":  "Subscription/Billing",
+                           "Tickets":  7,
+                           "SharePct":  11.7,
+                           "SLACompliancePct":  85.7,
+                           "FCRPct":  28.6,
+                           "EscalationPct":  28.6,
+                           "AvgResolutionHours":  8.29,
+                           "AvgCSAT":  4.14
+                       },
+                       {
+                           "Category":  "Motion Alerts",
+                           "Tickets":  6,
+                           "SharePct":  10,
+                           "SLACompliancePct":  100,
+                           "FCRPct":  83.3,
+                           "EscalationPct":  16.7,
+                           "AvgResolutionHours":  5.03,
+                           "AvgCSAT":  4.5
+                       },
+                       {
+                           "Category":  "Video Quality",
+                           "Tickets":  5,
+                           "SharePct":  8.3,
+                           "SLACompliancePct":  100,
+                           "FCRPct":  40,
+                           "EscalationPct":  20,
+                           "AvgResolutionHours":  7.39,
+                           "AvgCSAT":  4.4
+                       },
+                       {
+                           "Category":  "Account/Login",
+                           "Tickets":  4,
+                           "SharePct":  6.7,
+                           "SLACompliancePct":  75,
+                           "FCRPct":  75,
+                           "EscalationPct":  25,
+                           "AvgResolutionHours":  5.41,
+                           "AvgCSAT":  4.25
+                       },
+                       {
+                           "Category":  "App Setup",
+                           "Tickets":  4,
+                           "SharePct":  6.7,
+                           "SLACompliancePct":  100,
+                           "FCRPct":  100,
+                           "EscalationPct":  0,
+                           "AvgResolutionHours":  4.25,
+                           "AvgCSAT":  4
+                       },
+                       {
+                           "Category":  "Battery/Power",
+                           "Tickets":  3,
+                           "SharePct":  5,
+                           "SLACompliancePct":  100,
+                           "FCRPct":  0,
+                           "EscalationPct":  0,
+                           "AvgResolutionHours":  2.95,
+                           "AvgCSAT":  4.33
+                       },
+                       {
+                           "Category":  "Sensor/Accessory Issue",
+                           "Tickets":  2,
+                           "SharePct":  3.3,
+                           "SLACompliancePct":  50,
+                           "FCRPct":  0,
+                           "EscalationPct":  50,
+                           "AvgResolutionHours":  6.21,
+                           "AvgCSAT":  3
+                       }
+                   ],
+    "ByChannel":  [
+                      {
+                          "Channel":  "Phone",
+                          "Tickets":  40,
+                          "SharePct":  66.7,
+                          "SLACompliancePct":  85
+                      },
+                      {
+                          "Channel":  "Chat",
+                          "Tickets":  16,
+                          "SharePct":  26.7,
+                          "SLACompliancePct":  81.2
+                      },
+                      {
+                          "Channel":  "Email",
+                          "Tickets":  4,
+                          "SharePct":  6.7,
+                          "SLACompliancePct":  100
+                      }
+                  ],
+    "ByDay":  [
+                  {
+                      "Date":  "2026-10-05",
+                      "DayLabel":  "Oct 05",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-06",
+                      "DayLabel":  "Oct 06",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-07",
+                      "DayLabel":  "Oct 07",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-08",
+                      "DayLabel":  "Oct 08",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-09",
+                      "DayLabel":  "Oct 09",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-10",
+                      "DayLabel":  "Oct 10",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-11",
+                      "DayLabel":  "Oct 11",
+                      "Tickets":  1,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-12",
+                      "DayLabel":  "Oct 12",
+                      "Tickets":  2,
+                      "Escalations":  1
+                  },
+                  {
+                      "Date":  "2026-10-13",
+                      "DayLabel":  "Oct 13",
+                      "Tickets":  2,
+                      "Escalations":  2
+                  },
+                  {
+                      "Date":  "2026-10-14",
+                      "DayLabel":  "Oct 14",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-15",
+                      "DayLabel":  "Oct 15",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-16",
+                      "DayLabel":  "Oct 16",
+                      "Tickets":  2,
+                      "Escalations":  2
+                  },
+                  {
+                      "Date":  "2026-10-17",
+                      "DayLabel":  "Oct 17",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-18",
+                      "DayLabel":  "Oct 18",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-19",
+                      "DayLabel":  "Oct 19",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-20",
+                      "DayLabel":  "Oct 20",
+                      "Tickets":  2,
+                      "Escalations":  1
+                  },
+                  {
+                      "Date":  "2026-10-21",
+                      "DayLabel":  "Oct 21",
+                      "Tickets":  2,
+                      "Escalations":  1
+                  },
+                  {
+                      "Date":  "2026-10-22",
+                      "DayLabel":  "Oct 22",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-23",
+                      "DayLabel":  "Oct 23",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-24",
+                      "DayLabel":  "Oct 24",
+                      "Tickets":  1,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-25",
+                      "DayLabel":  "Oct 25",
+                      "Tickets":  3,
+                      "Escalations":  1
+                  },
+                  {
+                      "Date":  "2026-10-26",
+                      "DayLabel":  "Oct 26",
+                      "Tickets":  2,
+                      "Escalations":  1
+                  },
+                  {
+                      "Date":  "2026-10-27",
+                      "DayLabel":  "Oct 27",
+                      "Tickets":  1,
+                      "Escalations":  1
+                  },
+                  {
+                      "Date":  "2026-10-28",
+                      "DayLabel":  "Oct 28",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-29",
+                      "DayLabel":  "Oct 29",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-30",
+                      "DayLabel":  "Oct 30",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-10-31",
+                      "DayLabel":  "Oct 31",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-11-01",
+                      "DayLabel":  "Nov 01",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-11-02",
+                      "DayLabel":  "Nov 02",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-11-03",
+                      "DayLabel":  "Nov 03",
+                      "Tickets":  2,
+                      "Escalations":  0
+                  },
+                  {
+                      "Date":  "2026-11-04",
+                      "DayLabel":  "Nov 04",
+                      "Tickets":  2,
+                      "Escalations":  1
+                  }
+              ]
+}
