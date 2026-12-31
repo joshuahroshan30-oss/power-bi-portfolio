@@ -1,0 +1,97 @@
+table _Measures
+	lineageTag: 9371e134-7a50-aabf-a573-0427ccdc3ee9
+
+	measure 'Total POs' = COUNTROWS ( FactPO )
+		formatString: #,0
+		lineageTag: f3754e90-7c39-5bac-98d1-821da3dafdd3
+
+	measure 'Received POs' = CALCULATE ( [Total POs], FactPO[ReceivedPOFlag] = 1 )
+		formatString: #,0
+		lineageTag: aac262b3-a104-8fca-fb11-f9cb27c24d88
+
+	measure 'Open POs' = [Total POs] - [Received POs]
+		formatString: #,0
+		lineageTag: b4ef0e14-6084-4b2e-fa38-f1dff49c0dbe
+
+	measure 'Total Spend (AED)' = SUM ( FactPO[TotalPOValueAED] )
+		formatString: #,0
+		lineageTag: 18083c19-c83a-eaf4-c666-529783d0f956
+
+	measure 'Total Freight (AED)' = SUM ( FactPO[FreightAED] )
+		formatString: #,0
+		lineageTag: fc0043de-8665-9188-7890-77a5ee73aef2
+
+	measure 'Avg PO Value (AED)' = DIVIDE ( [Total Spend (AED)], [Total POs], 0 )
+		formatString: #,0
+		lineageTag: 4d001f6f-8f16-37bf-049b-6ed25f56a4c4
+
+	measure 'On-Time POs' = CALCULATE ( [Total POs], FactPO[OnTimeFlag] = 1 )
+		formatString: #,0
+		lineageTag: 38fccd9b-24ed-8620-e55a-97d49e27102f
+
+	measure 'On-Time PO %' = DIVIDE ( [On-Time POs], [Received POs], 0 )
+		formatString: 0.0%
+		lineageTag: be83a66f-223c-91d3-3a4d-7631f4e683f1
+
+	measure 'Short Receipts' = CALCULATE ( [Total POs], FactPO[ShortReceiptFlag] = 1 )
+		formatString: #,0
+		lineageTag: 5a726b01-7afd-4659-0cfe-432618f189e6
+
+	measure 'Short Receipt %' = DIVIDE ( [Short Receipts], [Received POs], 0 )
+		formatString: 0.0%
+		lineageTag: 18a39b14-4e89-f964-dbac-5e1e1a18a90b
+
+	measure 'Avg Actual Lead Time (Days)' = AVERAGEX ( FactPO, FactPO[ActualLeadTimeDays] )
+		formatString: 0.0
+		lineageTag: 97149378-d22e-0d2b-8a12-b4e85c4e538e
+
+	measure 'Avg Planned Lead Time (Days)' = CALCULATE ( AVERAGEX ( FactPO, FactPO[PlannedLeadTimeDays] ), FactPO[ReceivedPOFlag] = 1 )
+		formatString: 0.0
+		lineageTag: 4ff35e0c-ca4f-aeb8-6f24-1e56e60b202a
+
+	measure 'Lead Time Variance (Days)' = [Avg Actual Lead Time (Days)] - [Avg Planned Lead Time (Days)]
+		formatString: +0.00;-0.00;0.00
+		lineageTag: e2fce373-de2d-f165-bf2a-a2d6283e3773
+
+	measure 'Inventory Value (AED)' = SUMX ( DimPart, DimPart[StockOnHand] * DimPart[StdUnitCostAED] )
+		formatString: #,0
+		lineageTag: 2c03383f-b651-da65-15cc-2a2eaffb51f3
+
+	measure 'Stock-Out Parts' = CALCULATE ( COUNTROWS ( DimPart ), DimPart[StockOnHand] = 0 )
+		formatString: #,0
+		lineageTag: 2f511164-f125-cb02-f58d-93ae8b2dbebf
+
+	measure 'Below Reorder Parts' = CALCULATE ( COUNTROWS ( DimPart ), DimPart[StockOnHand] <= DimPart[ReorderPoint] )
+		formatString: #,0
+		lineageTag: 9fec1436-1876-62c2-fc5a-0a515d32c13a
+
+	measure 'Stocked Parts' = COUNTROWS ( DimPart )
+		formatString: #,0
+		lineageTag: 49c3e457-babc-0dc5-0256-06943cdf144a
+
+	measure 'Stock On Hand' = SUM ( DimPart[StockOnHand] )
+		formatString: #,0
+		lineageTag: 45dd65bf-a4f2-7c46-300d-b8756b679b82
+
+	measure 'Reorder Point' = SUM ( DimPart[ReorderPoint] )
+		formatString: #,0
+		lineageTag: 8d2ab714-9bd7-c082-4e49-56203349ec47
+
+	measure 'OTD Target %' = 0.90
+		formatString: 0.0%
+		lineageTag: 5bd55292-5c68-1e11-86be-231113207f0f
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e4e3379e-1aaf-c391-284c-565b2c001961
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { 1 }
+
+	annotation PBI_Id = dba3fb62aa7a472fbaaf63757b6b2994
+

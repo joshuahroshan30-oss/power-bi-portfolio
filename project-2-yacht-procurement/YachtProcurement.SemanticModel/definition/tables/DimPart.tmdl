@@ -1,0 +1,73 @@
+table DimPart
+	lineageTag: 8c3eeee2-95ef-2ec3-a55a-232f2b0e9ae9
+
+	column PartID
+		dataType: string
+		isKey
+		lineageTag: 91c0fad2-b50d-5eab-d2d8-143a46670a0f
+		summarizeBy: none
+		sourceColumn: PartID
+
+	column PartName
+		dataType: string
+		lineageTag: deb08c26-e42e-0b3b-8799-7addb50c6621
+		summarizeBy: none
+		sourceColumn: PartName
+
+	column Category
+		dataType: string
+		lineageTag: 88114998-b24c-1f1b-169a-e40dfe845e83
+		summarizeBy: none
+		sourceColumn: Category
+
+	column UOM
+		dataType: string
+		lineageTag: 2f450408-9278-f527-4ffe-0c245735f5f7
+		summarizeBy: none
+		sourceColumn: UOM
+
+	column StdUnitCostAED
+		dataType: double
+		formatString: #,0
+		lineageTag: db80cf16-a826-de75-037b-5b753102773a
+		summarizeBy: sum
+		sourceColumn: StdUnitCostAED
+
+	column ReorderPoint
+		dataType: int64
+		formatString: #,0
+		lineageTag: f890df67-e7d0-4e47-c87b-0d6131b2f36a
+		summarizeBy: sum
+		sourceColumn: ReorderPoint
+
+	column StockOnHand
+		dataType: int64
+		formatString: #,0
+		lineageTag: d7b91946-c051-69d4-fd8c-9c51538b9163
+		summarizeBy: sum
+		sourceColumn: StockOnHand
+
+	column StockOnOrder
+		dataType: int64
+		formatString: #,0
+		lineageTag: 40f41811-f79b-ac57-f746-bc0e5de6d713
+		summarizeBy: sum
+		sourceColumn: StockOnOrder
+
+	column InventoryRisk = IF ( DimPart[StockOnHand] = 0, "Stock-Out", IF ( DimPart[StockOnHand] <= DimPart[ReorderPoint], "Below Reorder Point", "Healthy" ) )
+		dataType: string
+		lineageTag: ac3136bf-8961-8e79-8a9b-f2210bd13eb1
+		summarizeBy: none
+
+	partition DimPart = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pDataFolder & "parts_inventory.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"PartID", type text}, {"PartName", type text}, {"Category", type text}, {"UOM", type text}, {"StdUnitCostAED", type number}, {"ReorderPoint", Int64.Type}, {"StockOnHand", Int64.Type}, {"StockOnOrder", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

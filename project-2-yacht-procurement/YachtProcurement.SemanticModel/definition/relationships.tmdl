@@ -1,0 +1,27 @@
+relationship 8946f58d-b923-7925-b9ca-3cb7d6ddd074
+	fromColumn: FactPO.PODate
+	toColumn: DimDate.Date
+
+relationship 1cb1e09d-3bc1-2f8b-90b9-18ec104c0670
+	fromColumn: FactPO.SupplierID
+	toColumn: DimSupplier.SupplierID
+
+relationship 56785adb-d4e9-d4c4-8db7-74d9578fa52c
+	fromColumn: FactPO.PartID
+	toColumn: DimPart.PartID
+
+relationship 50d415b6-7270-4d7f-b352-3e04c31b6961
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactPO.ExpectedDate
+	toColumn: LocalDateTable_6c94978a-576d-43f2-9055-9cfb6bf6ecf7.Date
+
+relationship 561eea0e-9b09-4ae6-a20b-de7e354ab4d6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactPO.ReceivedDate
+	toColumn: LocalDateTable_7c29781f-4fe7-4c23-9be8-a7255ecd5972.Date
+
+relationship ccdf947a-a7a2-4626-83fa-3827ef7f7222
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactPO.POMonth
+	toColumn: LocalDateTable_9bf2b6b1-5102-4663-922e-30f723e3dd0d.Date
+

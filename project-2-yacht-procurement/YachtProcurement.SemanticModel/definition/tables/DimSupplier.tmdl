@@ -1,0 +1,53 @@
+table DimSupplier
+	lineageTag: 85339d6f-30ba-a967-16db-455ce7f1e25d
+
+	column SupplierID
+		dataType: string
+		isKey
+		lineageTag: 9ae6e613-d5e1-e672-48cb-add12fba96c9
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+	column SupplierName
+		dataType: string
+		lineageTag: 65229ac4-478a-4f46-ae33-2bdd9c39e674
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+	column Country
+		dataType: string
+		lineageTag: c6a66d09-b703-8a8f-7ade-169bd7c0aa0d
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Category
+		dataType: string
+		lineageTag: c812db85-0ca2-1338-4404-54b409a42104
+		summarizeBy: none
+		sourceColumn: Category
+
+	column LeadTimeDaysStd
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fbbc5db-54cb-60e8-a35c-e2d4be52d4e8
+		summarizeBy: none
+		sourceColumn: LeadTimeDaysStd
+
+	column ContactEmail
+		dataType: string
+		lineageTag: 2676b067-e9b0-f3d5-395c-cbfa842308a2
+		summarizeBy: none
+		sourceColumn: ContactEmail
+
+	partition DimSupplier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pDataFolder & "suppliers.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SupplierID", type text}, {"SupplierName", type text}, {"Country", type text}, {"Category", type text}, {"LeadTimeDaysStd", Int64.Type}, {"ContactEmail", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
