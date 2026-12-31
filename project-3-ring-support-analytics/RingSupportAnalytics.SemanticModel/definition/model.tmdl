@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["DevMode", "TMDLView_Desktop"]
+
+annotation PBI_QueryOrder = ["DimDate","DimAgent","FactTickets","pDataFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table DimDate
+ref table DimAgent
+ref table FactTickets
+ref table _Measures
+ref table DateTableTemplate_9e87d067-4e3c-4035-8b62-c0bc36401531
+ref table LocalDateTable_44fde615-b4ca-4ede-81d4-ffbf5e6a95bc
+ref table LocalDateTable_384fc939-7f59-4e07-a83e-5cdc8757f5f1
+
+ref cultureInfo en-US
+
