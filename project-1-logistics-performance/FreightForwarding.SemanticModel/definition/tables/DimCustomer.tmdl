@@ -1,51 +1,52 @@
 table DimCustomer
-  lineageTag: 11111111-0001-0001-0001-000000000002
+	lineageTag: 9004486c-dbd8-b6b0-67ab-472d55ee0ed6
 
-  column CustomerID
-    dataType: string
-    isKey
-    lineageTag: 11111111-0001-0001-0001-000000000021
-    summarizeBy: none
-    sourceColumn: CustomerID
+	column CustomerID
+		dataType: string
+		isKey
+		lineageTag: 8a79fb0e-60d1-caa0-bda0-42796e42cdf4
+		summarizeBy: none
+		sourceColumn: CustomerID
 
-  column CustomerName
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000022
-    summarizeBy: none
-    sourceColumn: CustomerName
+	column CustomerName
+		dataType: string
+		lineageTag: 8935a521-8e08-74d6-619f-d8f85e0954e4
+		summarizeBy: none
+		sourceColumn: CustomerName
 
-  column Industry
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000023
-    summarizeBy: none
-    sourceColumn: Industry
+	column Industry
+		dataType: string
+		lineageTag: 9d7af26f-fa85-90fe-1970-80dd0ef2615e
+		summarizeBy: none
+		sourceColumn: Industry
 
-  column City
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000024
-    summarizeBy: none
-    sourceColumn: City
+	column City
+		dataType: string
+		lineageTag: df9cb819-5ae8-875c-8260-c6ccee30a677
+		summarizeBy: none
+		sourceColumn: City
 
-  column Country
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000025
-    summarizeBy: none
-    sourceColumn: Country
+	column Country
+		dataType: string
+		lineageTag: dfc0aedb-459b-d029-360e-16fc2a3785f2
+		summarizeBy: none
+		sourceColumn: Country
 
-  column AccountManager
-    dataType: string
-    lineageTag: 11111111-0001-0001-0001-000000000026
-    summarizeBy: none
-    sourceColumn: AccountManager
+	column AccountManager
+		dataType: string
+		lineageTag: a5c90b4b-1fe7-8b7d-9997-87a9d0154205
+		summarizeBy: none
+		sourceColumn: AccountManager
 
-  partition DimCustomer = m
-    mode: import
-    source =
-      let
-        Source = Csv.Document(File.Contents("data/customers.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-        Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-        Typed = Table.TransformColumnTypes(Promoted,{{"CustomerID", type text}, {"CustomerName", type text}, {"Industry", type text}, {"City", type text}, {"Country", type text}, {"AccountManager", type text}})
-      in
-        Typed
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(pDataFolder & "customers.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CustomerID", type text}, {"CustomerName", type text}, {"Industry", type text}, {"City", type text}, {"Country", type text}, {"AccountManager", type text}}, "en-US")
+				in
+				    Typed
 
-  annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Table
+

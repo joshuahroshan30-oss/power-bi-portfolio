@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.38175016152854,
+            "y": 286.19675171360382
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "59308840-075d-3b95-3c4f-862ef0bb1c0a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.38175016152854,
+            "y": 124.10745022524782
+          },
+          "nodeIndex": "DimCarrier",
+          "nodeLineageTag": "8b5d227e-752b-1652-4d7c-cc7975835522",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 521.367020501031,
+            "y": 598.39350342720763
+          },
+          "nodeIndex": "DimCustomer",
+          "nodeLineageTag": "9004486c-dbd8-b6b0-67ab-472d55ee0ed6",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 428.3642287488837
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "62b89252-3e31-ede7-8efc-e02c5e114bb1",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 113.91664756866453,
+            "y": -50
+          },
+          "nodeIndex": "DimRoute",
+          "nodeLineageTag": "3242bc44-f7e0-61b6-a6af-c7bb6c481255",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.19184836477649,
+            "y": 248.19754013764862
+          },
+          "nodeIndex": "FactShipments",
+          "nodeLineageTag": "2329dc23-7e12-afae-7359-1c067baa8401",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

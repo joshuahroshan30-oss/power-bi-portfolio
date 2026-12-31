@@ -1,87 +1,89 @@
 table _Measures
-  lineageTag: 11111111-0001-0001-0001-000000000099
+	lineageTag: 59308840-075d-3b95-3c4f-862ef0bb1c0a
 
-  measure 'Total Shipments' = COUNTROWS ( FactShipments )
-    formatString: #,0
-    lineageTag: 11111111-0001-0001-0001-000000000101
+	measure 'Total Shipments' = COUNTROWS ( FactShipments )
+		formatString: #,0
+		lineageTag: 791a3ec1-3657-e1cb-4402-f8e6c17a9c65
 
-  measure 'On-Time Shipments' = CALCULATE ( [Total Shipments], FactShipments[OnTimeFlag] = 1 )
-    formatString: #,0
-    lineageTag: 11111111-0001-0001-0001-000000000102
+	measure 'On-Time Shipments' = CALCULATE ( [Total Shipments], FactShipments[OnTimeFlag] = 1 )
+		formatString: #,0
+		lineageTag: fa3ba8ff-2dfa-f1a2-9408-13e833964c05
 
-  measure 'Delayed Shipments' = CALCULATE ( [Total Shipments], FactShipments[OnTimeFlag] = 0 )
-    formatString: #,0
-    lineageTag: 11111111-0001-0001-0001-000000000103
+	measure 'Delayed Shipments' = CALCULATE ( [Total Shipments], FactShipments[OnTimeFlag] = 0 )
+		formatString: #,0
+		lineageTag: cc1fc148-c2ab-709a-e69a-7bed4ca0079a
 
-  measure 'On-Time Delivery %' = DIVIDE ( [On-Time Shipments], [Total Shipments], 0 )
-    formatString: 0.0%
-    lineageTag: 11111111-0001-0001-0001-000000000104
+	measure 'On-Time Delivery %' = DIVIDE ( [On-Time Shipments], [Total Shipments], 0 )
+		formatString: 0.0%
+		lineageTag: 28075cb5-1b70-bed9-3bdb-2f653aa3a6ff
 
-  measure 'Total Freight Cost (USD)' = SUM ( FactShipments[FreightCostUSD] )
-    formatString: \$#,0
-    lineageTag: 11111111-0001-0001-0001-000000000105
+	measure 'Total Freight Cost (USD)' = SUM ( FactShipments[FreightCostUSD] )
+		formatString: $#,0
+		lineageTag: 5bce04cc-477e-1ad3-3695-3bb7c4c8c7b6
 
-  measure 'Total Logistics Cost (USD)' = SUM ( FactShipments[TotalCostUSD] )
-    formatString: \$#,0
-    lineageTag: 11111111-0001-0001-0001-000000000106
+	measure 'Total Fuel Surcharge (USD)' = SUM ( FactShipments[FuelSurchargeUSD] )
+		formatString: $#,0
+		lineageTag: 76b435dd-00fd-79c2-72b0-229ac6429a46
 
-  measure 'Avg Transit Days' = AVERAGEX ( FactShipments, FactShipments[TransitDays] )
-    formatString: 0.0
-    lineageTag: 11111111-0001-0001-0001-000000000107
+	measure 'Total Logistics Cost (USD)' = SUM ( FactShipments[TotalCostUSD] )
+		formatString: $#,0
+		lineageTag: 704db61e-6217-00a6-0d37-a75ec0d39d28
 
-  measure 'Cost per KG (USD)' = DIVIDE ( [Total Logistics Cost (USD)], SUM ( FactShipments[WeightKG] ), 0 )
-    formatString: \$#,0.00
-    lineageTag: 11111111-0001-0001-0001-000000000108
+	measure 'Expected Cost (USD)' =
+			SUMX (
+			    FactShipments,
+			    FactShipments[WeightKG] * RELATED ( DimCarrier[ContractRatePerKG_USD] ) * 1.10
+			)
+		formatString: $#,0
+		lineageTag: f3a58e41-268f-fe3f-ad66-983d087d7037
 
-  measure 'SLA Compliance %' = [On-Time Delivery %]
-    formatString: 0.0%
-    lineageTag: 11111111-0001-0001-0001-000000000109
+	measure 'Cost Variance (USD)' = [Total Logistics Cost (USD)] - [Expected Cost (USD)]
+		formatString: $#,0
+		lineageTag: 31db29c4-19b3-0fad-41db-01396d42e472
 
-  measure 'Cost Variance (USD)' =
-      VAR Actual = [Total Logistics Cost (USD)]
-      VAR Expected =
-          SUMX (
-              FactShipments,
-              RELATED ( DimCarrier[ContractRatePerKG_USD] ) * FactShipments[WeightKG]
-                  + ( FactShipments[FreightCostUSD] * 0.10 )
-          )
-      RETURN
-          Actual - Expected
-    formatString: \$#,0
-    lineageTag: 11111111-0001-0001-0001-000000000110
+	measure 'Cost Variance %' = DIVIDE ( [Cost Variance (USD)], [Expected Cost (USD)], 0 )
+		formatString: 0.00%
+		lineageTag: 35ddfc8c-78b1-21d3-e7aa-226004cbe6ba
 
-  measure 'Cost Variance %' =
-      VAR Actual = [Total Logistics Cost (USD)]
-      VAR Expected =
-          SUMX (
-              FactShipments,
-              RELATED ( DimCarrier[ContractRatePerKG_USD] ) * FactShipments[WeightKG]
-                  + ( FactShipments[FreightCostUSD] * 0.10 )
-          )
-      RETURN
-          DIVIDE ( Actual - Expected, Expected, 0 )
-    formatString: 0.0%
-    lineageTag: 11111111-0001-0001-0001-000000000111
+	measure 'Avg Transit Days' = AVERAGE ( FactShipments[TransitDays] )
+		formatString: 0.00
+		lineageTag: 4a0e4fbf-87ec-5a7f-0c80-7ccd4e662c11
 
-  measure 'Shipments YTD' = TOTALYTD ( [Total Shipments], DimDate[Date] )
-    formatString: #,0
-    lineageTag: 11111111-0001-0001-0001-000000000112
+	measure 'Avg Delay Days (Delayed Only)' = CALCULATE ( AVERAGE ( FactShipments[DelayDays] ), FactShipments[OnTimeFlag] = 0 )
+		formatString: 0.00
+		lineageTag: f04d12cd-02d7-afda-9d29-6f8e34356e95
 
-  measure 'Report Title' =
-      "Freight Forwarding Performance — " & SELECTEDVALUE ( DimDate[Year], "All Years" )
-    lineageTag: 11111111-0001-0001-0001-000000000113
+	measure 'Total Weight (KG)' = SUM ( FactShipments[WeightKG] )
+		formatString: #,0
+		lineageTag: 4b4d4614-8e3e-59d6-0904-b4a3ec1d01ba
 
-  column Value
-    dataType: int64
-    isHidden
-    formatString: 0
-    lineageTag: 11111111-0001-0001-0001-000000000190
-    summarizeBy: none
-    isNameInferred
-    sourceColumn: [Value]
+	measure 'Cost per KG (USD)' = DIVIDE ( [Total Logistics Cost (USD)], [Total Weight (KG)], 0 )
+		formatString: $#,0.00
+		lineageTag: b2d98dba-c1cc-ef63-a2f9-634c8b41ef1a
 
-  partition _Measures = calculated
-    mode: import
-    source = { 1 }
+	measure 'Avg Cost per Shipment (USD)' = DIVIDE ( [Total Logistics Cost (USD)], [Total Shipments], 0 )
+		formatString: $#,0.00
+		lineageTag: dde97068-fa97-438c-3f85-6c4dde4dbf49
 
-  annotation PBI_Id = 11111111000100010001000000000099
+	measure 'OTD Target %' = 0.90
+		formatString: 0.0%
+		lineageTag: 3101c24a-39fe-f979-52b4-3f0d98137d61
+
+	measure 'Cost per KG Target' = DIVIDE ( [Expected Cost (USD)], [Total Weight (KG)], 0 )
+		formatString: $#,0.00
+		lineageTag: 276f9822-7825-5e1c-6482-ed0de1b82078
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d8fcd011-e13a-3c16-bd27-e2d08481cc61
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { 1 }
+
+	annotation PBI_Id = ec6e9be8166548a09351e801672abb84
+
