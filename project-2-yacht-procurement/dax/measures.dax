@@ -1,38 +1,63 @@
 -- DAX Measures: Yacht Export & Import Procurement and Supply Chain Analytics
--- Model: FactPO + DimDate + DimSupplier + DimPart
+-- Identical to YachtProcurement.SemanticModel/definition/tables/_Measures.tmdl
+-- On-Time PO % and Short Receipt % denominators use Received POs (excludes Open POs)
 
-Total POs = COUNTROWS ( FactPO )
+Total POs =
+COUNTROWS ( FactPO )
 
-Total Spend (AED) = SUM ( FactPO[TotalPOValueAED] )
+Received POs =
+CALCULATE ( [Total POs], FactPO[ReceivedPOFlag] = 1 )
 
-Total Freight (AED) = SUM ( FactPO[FreightAED] )
+Open POs =
+[Total POs] - [Received POs]
 
-Avg PO Value (AED) = DIVIDE ( [Total Spend (AED)], [Total POs], 0 )
+Total Spend (AED) =
+SUM ( FactPO[TotalPOValueAED] )
 
-On-Time POs = CALCULATE ( [Total POs], FactPO[OnTimeFlag] = 1 )
-On-Time PO % = DIVIDE ( [On-Time POs], [Total POs], 0 )
+Total Freight (AED) =
+SUM ( FactPO[FreightAED] )
 
-Short Receipts = CALCULATE ( [Total POs], FactPO[ShortReceiptFlag] = 1 )
-Short Receipt % = DIVIDE ( [Short Receipts], [Total POs], 0 )
+Avg PO Value (AED) =
+DIVIDE ( [Total Spend (AED)], [Total POs], 0 )
 
-Avg Actual Lead Time (Days) = AVERAGEX ( FactPO, FactPO[ActualLeadTimeDays] )
-Avg Planned Lead Time (Days) = AVERAGEX ( FactPO, FactPO[PlannedLeadTimeDays] )
-Lead Time Variance (Days) = [Avg Actual Lead Time (Days)] - [Avg Planned Lead Time (Days) ]
+On-Time POs =
+CALCULATE ( [Total POs], FactPO[OnTimeFlag] = 1 )
 
-Spend YTD (AED) = TOTALYTD ( [Total Spend (AED)], DimDate[Date] )
-Spend MTD (AED) = TOTALMTD ( [Total Spend (AED)], DimDate[Date] )
+On-Time PO % =
+DIVIDE ( [On-Time POs], [Received POs], 0 )
 
-Spend LY (AED) = CALCULATE ( [Total Spend (AED)], DATEADD ( DimDate[Date], -1, YEAR ) )
-Spend YoY % = DIVIDE ( [Total Spend (AED)] - [Spend LY (AED)], [Spend LY (AED)], 0 )
+Short Receipts =
+CALCULATE ( [Total POs], FactPO[ShortReceiptFlag] = 1 )
 
--- Inventory risk (from DimPart snapshot)
-Stock-Out Parts = CALCULATE ( COUNTROWS ( DimPart ), DimPart[StockOnHand] = 0 )
-Below Reorder Parts = CALCULATE ( COUNTROWS ( DimPart ), DimPart[StockOnHand] <= DimPart[ReorderPoint] )
-Inventory Value (AED) = SUMX ( DimPart, DimPart[StockOnHand] * DimPart[StdUnitCostAED] )
+Short Receipt % =
+DIVIDE ( [Short Receipts], [Received POs], 0 )
 
-Supplier On-Time % =
-DIVIDE (
-    CALCULATE ( COUNTROWS ( FactPO ), FactPO[OnTimeFlag] = 1 ),
-    COUNTROWS ( FactPO ),
-    0
-)
+Avg Actual Lead Time (Days) =
+AVERAGEX ( FactPO, FactPO[ActualLeadTimeDays] )
+
+Avg Planned Lead Time (Days) =
+CALCULATE ( AVERAGEX ( FactPO, FactPO[PlannedLeadTimeDays] ), FactPO[ReceivedPOFlag] = 1 )
+
+Lead Time Variance (Days) =
+[Avg Actual Lead Time (Days)] - [Avg Planned Lead Time (Days)]
+
+Inventory Value (AED) =
+SUMX ( DimPart, DimPart[StockOnHand] * DimPart[StdUnitCostAED] )
+
+Stock-Out Parts =
+CALCULATE ( COUNTROWS ( DimPart ), DimPart[StockOnHand] = 0 )
+
+Below Reorder Parts =
+CALCULATE ( COUNTROWS ( DimPart ), DimPart[StockOnHand] <= DimPart[ReorderPoint] )
+
+Stocked Parts =
+COUNTROWS ( DimPart )
+
+Stock On Hand =
+SUM ( DimPart[StockOnHand] )
+
+Reorder Point =
+SUM ( DimPart[ReorderPoint] )
+
+OTD Target % =
+0.90

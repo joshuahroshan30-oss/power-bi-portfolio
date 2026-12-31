@@ -1,0 +1,239 @@
+{
+    "Project":  "Yacht Export \u0026 Import Procurement and Supply Chain Analytics",
+    "TotalPOs":  36,
+    "ReceivedPOs":  34,
+    "OpenPOs":  2,
+    "TotalSpendAED":  6425890,
+    "OnTimePOs":  25,
+    "OnTimePOPct":  73.5,
+    "ShortReceipts":  3,
+    "ShortReceiptPct":  8.8,
+    "AvgActualLeadTimeDays":  24.3,
+    "AvgPlannedLeadTimeDays":  24.1,
+    "LeadTimeVarianceDays":  0.21,
+    "InventoryValueAED":  1058600,
+    "StockOutParts":  1,
+    "BelowReorderParts":  9,
+    "Suppliers":  6,
+    "Parts":  14,
+    "Spend2022AED":  4435020,
+    "Spend2023YTD_AED":  1990870,
+    "BySupplier":  [
+                       {
+                           "Supplier":  "BlueOcean Systems",
+                           "POs":  6,
+                           "SpendAED":  1574370,
+                           "OnTimePOPct":  66.7,
+                           "AvgLeadTimeDays":  35.7
+                       },
+                       {
+                           "Supplier":  "Gulf Marine Supplies",
+                           "POs":  7,
+                           "SpendAED":  1512470,
+                           "OnTimePOPct":  85.7,
+                           "AvgLeadTimeDays":  19.6
+                       },
+                       {
+                           "Supplier":  "OceanTech Electronics",
+                           "POs":  7,
+                           "SpendAED":  1488770,
+                           "OnTimePOPct":  66.7,
+                           "AvgLeadTimeDays":  25.3
+                       },
+                       {
+                           "Supplier":  "MedYacht Components",
+                           "POs":  7,
+                           "SpendAED":  1322140,
+                           "OnTimePOPct":  50,
+                           "AvgLeadTimeDays":  30.2
+                       },
+                       {
+                           "Supplier":  "HarborFast Spares",
+                           "POs":  6,
+                           "SpendAED":  405190,
+                           "OnTimePOPct":  83.3,
+                           "AvgLeadTimeDays":  17
+                       },
+                       {
+                           "Supplier":  "Portside Consumables",
+                           "POs":  3,
+                           "SpendAED":  122950,
+                           "OnTimePOPct":  100,
+                           "AvgLeadTimeDays":  13
+                       }
+                   ],
+    "ByCategory":  [
+                       {
+                           "Category":  "Propulsion Systems",
+                           "SpendAED":  1574370,
+                           "SharePct":  24.5
+                       },
+                       {
+                           "Category":  "Engine \u0026 Mechanical",
+                           "SpendAED":  1512470,
+                           "SharePct":  23.5
+                       },
+                       {
+                           "Category":  "Electronics",
+                           "SpendAED":  1488770,
+                           "SharePct":  23.2
+                       },
+                       {
+                           "Category":  "Electrical \u0026 Navigation",
+                           "SpendAED":  1322140,
+                           "SharePct":  20.6
+                       },
+                       {
+                           "Category":  "Deck \u0026 Safety",
+                           "SpendAED":  405190,
+                           "SharePct":  6.3
+                       },
+                       {
+                           "Category":  "Consumables",
+                           "SpendAED":  122950,
+                           "SharePct":  1.9
+                       }
+                   ],
+    "InventoryRiskTable":  [
+                               {
+                                   "PartID":  "PRT12",
+                                   "PartName":  "Thruster Control Unit",
+                                   "Category":  "Propulsion Systems",
+                                   "StockOnHand":  0,
+                                   "ReorderPoint":  1,
+                                   "StockOnOrder":  1,
+                                   "InventoryValueAED":  0,
+                                   "InventoryRisk":  "Stock-Out"
+                               },
+                               {
+                                   "PartID":  "PRT14",
+                                   "PartName":  "Antifouling Paint Drum",
+                                   "Category":  "Consumables",
+                                   "StockOnHand":  11,
+                                   "ReorderPoint":  15,
+                                   "StockOnOrder":  20,
+                                   "InventoryValueAED":  20350,
+                                   "InventoryRisk":  "Below Reorder Point"
+                               },
+                               {
+                                   "PartID":  "PRT05",
+                                   "PartName":  "Generator Control Module",
+                                   "Category":  "Electrical \u0026 Navigation",
+                                   "StockOnHand":  2,
+                                   "ReorderPoint":  3,
+                                   "StockOnOrder":  4,
+                                   "InventoryValueAED":  53000,
+                                   "InventoryRisk":  "Below Reorder Point"
+                               },
+                               {
+                                   "PartID":  "PRT11",
+                                   "PartName":  "GPS Chartplotter",
+                                   "Category":  "Electronics",
+                                   "StockOnHand":  1,
+                                   "ReorderPoint":  2,
+                                   "StockOnOrder":  2,
+                                   "InventoryValueAED":  38900,
+                                   "InventoryRisk":  "Below Reorder Point"
+                               },
+                               {
+                                   "PartID":  "PRT09",
+                                   "PartName":  "Hydraulic Hose Kit",
+                                   "Category":  "Engine \u0026 Mechanical",
+                                   "StockOnHand":  3,
+                                   "ReorderPoint":  4,
+                                   "StockOnOrder":  5,
+                                   "InventoryValueAED":  55200,
+                                   "InventoryRisk":  "Below Reorder Point"
+                               },
+                               {
+                                   "PartID":  "PRT07",
+                                   "PartName":  "Life Raft Canister",
+                                   "Category":  "Deck \u0026 Safety",
+                                   "StockOnHand":  9,
+                                   "ReorderPoint":  12,
+                                   "StockOnOrder":  14,
+                                   "InventoryValueAED":  28800,
+                                   "InventoryRisk":  "Below Reorder Point"
+                               },
+                               {
+                                   "PartID":  "PRT04",
+                                   "PartName":  "Navigation Radar Unit",
+                                   "Category":  "Electrical \u0026 Navigation",
+                                   "StockOnHand":  1,
+                                   "ReorderPoint":  2,
+                                   "StockOnOrder":  3,
+                                   "InventoryValueAED":  48200,
+                                   "InventoryRisk":  "Below Reorder Point"
+                               },
+                               {
+                                   "PartID":  "PRT02",
+                                   "PartName":  "Oil Pump Assembly",
+                                   "Category":  "Engine \u0026 Mechanical",
+                                   "StockOnHand":  5,
+                                   "ReorderPoint":  6,
+                                   "StockOnOrder":  8,
+                                   "InventoryValueAED":  39000,
+                                   "InventoryRisk":  "Below Reorder Point"
+                               },
+                               {
+                                   "PartID":  "PRT10",
+                                   "PartName":  "Propeller Shaft Assembly",
+                                   "Category":  "Propulsion Systems",
+                                   "StockOnHand":  1,
+                                   "ReorderPoint":  1,
+                                   "StockOnOrder":  1,
+                                   "InventoryValueAED":  156000,
+                                   "InventoryRisk":  "Below Reorder Point"
+                               },
+                               {
+                                   "PartID":  "PRT08",
+                                   "PartName":  "Fire Extinguisher Marine",
+                                   "Category":  "Deck \u0026 Safety",
+                                   "StockOnHand":  55,
+                                   "ReorderPoint":  30,
+                                   "StockOnOrder":  0,
+                                   "InventoryValueAED":  79750,
+                                   "InventoryRisk":  "Healthy"
+                               },
+                               {
+                                   "PartID":  "PRT01",
+                                   "PartName":  "Fuel Filter Element",
+                                   "Category":  "Engine \u0026 Mechanical",
+                                   "StockOnHand":  14,
+                                   "ReorderPoint":  10,
+                                   "StockOnOrder":  0,
+                                   "InventoryValueAED":  175000,
+                                   "InventoryRisk":  "Healthy"
+                               },
+                               {
+                                   "PartID":  "PRT06",
+                                   "PartName":  "LED Deck Light Set",
+                                   "Category":  "Deck \u0026 Safety",
+                                   "StockOnHand":  16,
+                                   "ReorderPoint":  8,
+                                   "StockOnOrder":  0,
+                                   "InventoryValueAED":  89600,
+                                   "InventoryRisk":  "Healthy"
+                               },
+                               {
+                                   "PartID":  "PRT03",
+                                   "PartName":  "Marine Lubricant Drum",
+                                   "Category":  "Consumables",
+                                   "StockOnHand":  28,
+                                   "ReorderPoint":  20,
+                                   "StockOnOrder":  0,
+                                   "InventoryValueAED":  58800,
+                                   "InventoryRisk":  "Healthy"
+                               },
+                               {
+                                   "PartID":  "PRT13",
+                                   "PartName":  "Marine Thermal Camera",
+                                   "Category":  "Electronics",
+                                   "StockOnHand":  4,
+                                   "ReorderPoint":  2,
+                                   "StockOnOrder":  0,
+                                   "InventoryValueAED":  216000,
+                                   "InventoryRisk":  "Healthy"
+                               }
+                           ]
+}
