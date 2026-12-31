@@ -1,4 +1,4 @@
-CarrierID,CarrierName,Mode,ContractRatePerKG_USD,Region
+﻿CarrierID,CarrierName,Mode,ContractRatePerKG_USD,Region
 CR1,SwiftHaul Logistics,Road,1.10,Domestic
 CR2,SkyLink Cargo,Air,4.20,International
 CR3,Oceanic Freight Lines,Sea,0.75,International
